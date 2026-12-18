@@ -144,7 +144,7 @@ html{scroll-behavior:smooth}
 </header>
 
 <nav class="days" aria-label="日期">
-  <a href="#sos">緊急電話</a><a href="#route">路線</a><a href="#d0130">1/30</a><a href="#d0131">1/31</a><a href="#d0201">2/1</a><a href="#d0202">2/2</a><a href="#d0203">2/3</a><a href="#d0204">2/4</a><a href="#d0205">2/5</a><a href="#d0206">2/6</a><a href="#food">素食</a><a href="#entry">入境退稅</a><a href="#ic">交通卡</a><a href="#money">交通費</a><a href="#todo">待辦</a><a href="#pack">打包</a>
+  <a href="#sos">緊急電話</a><a href="#route">路線</a><a href="#flow">總覽</a><a href="#d0130">1/30</a><a href="#d0131">1/31</a><a href="#d0201">2/1</a><a href="#d0202">2/2</a><a href="#d0203">2/3</a><a href="#d0204">2/4</a><a href="#d0205">2/5</a><a href="#d0206">2/6</a><a href="#food">素食</a><a href="#entry">入境退稅</a><a href="#ic">交通卡</a><a href="#money">交通費</a><a href="#todo">待辦</a><a href="#pack">打包</a>
 </nav>
 
 <section>
@@ -211,6 +211,56 @@ html{scroll-behavior:smooth}
   <p class="note">地圖只示意相對位置，距離沒有照比例。</p>
 </section>
 
+<!--flow-->
+<section id="flow">
+  <h2>每日總覽</h2>
+  <p class="note" style="margin-top:0">一天一張流程圖，點日期跳到當天的詳細行程。時間以下方詳細行程為準。</p>
+<style>
+#flow{--d0:#1d5d8f;--d1:#b8641c;--d2:#2f7a4d;--d3:#6a4c9c;--d4:#a8322d;--d5:#0e7c86;--d6:#8a6d1f;--d7:#3f5a7a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #flow{--d0:#7db4e3;--d1:#f0a65c;--d2:#7ccf9b;--d3:#b9a0e6;--d4:#f19a93;--d5:#6fd0d8;--d6:#e0c46a;--d7:#a7bdd6}}
+:root[data-theme="dark"] #flow{--d0:#7db4e3;--d1:#f0a65c;--d2:#7ccf9b;--d3:#b9a0e6;--d4:#f19a93;--d5:#6fd0d8;--d6:#e0c46a;--d7:#a7bdd6}
+.fday{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.fday:first-of-type{border-top:0;padding-top:0}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;text-decoration:none;color:var(--ink);margin-bottom:12px}
+.fh .fd{background:var(--c);color:var(--paper);font-family:var(--f-mono);font-weight:700;font-size:14px;padding:2px 12px;border-radius:999px}
+.fh b{font-size:17px}
+.fh .fs{margin-left:auto;font-size:13px;color:var(--muted)}
+.fg{display:grid;grid-template-columns:1fr 84px 1fr 84px 1fr;align-items:stretch}
+.fn{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.45;box-shadow:0 1px 2px rgba(22,38,58,.06)}
+.fn b{display:block;font-size:15px}
+.fn small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.fc{position:relative;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:var(--lamp);line-height:1.25;text-align:center}
+.fc span{position:relative;z-index:1}
+.fc.r span,.fc.l span{position:absolute;left:2px;right:2px;bottom:calc(50% + 5px)}
+.fc.r::after,.fc.l::after{content:"";position:absolute;left:4px;right:4px;top:calc(50% - 1px);height:2px;background:var(--ink);opacity:.55}
+.fc.r::before,.fc.l::before{content:"";position:absolute;top:calc(50% - 5px);border:5px solid transparent;opacity:.55}
+.fc.r::before{right:0;border-left:8px solid var(--ink);border-right:0}
+.fc.l::before{left:0;border-right:8px solid var(--ink);border-left:0}
+.fc.d{min-height:40px;justify-content:flex-start;padding-left:calc(50% + 10px)}
+.fc.d::after{content:"";position:absolute;left:50%;top:4px;bottom:9px;width:2px;background:var(--ink);opacity:.55}
+.fc.d::before{content:"";position:absolute;left:calc(50% - 4px);bottom:2px;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0;opacity:.55}
+.fc.d span{text-align:left}
+@media (max-width:600px){
+  .fg{grid-template-columns:1fr}
+  .fg>*{grid-area:auto!important}
+  .fn{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+  .fn small{margin-top:0}
+  .fc.r span,.fc.l span{position:relative;left:auto;right:auto;bottom:auto}
+  .fc.r,.fc.l,.fc.d{flex-direction:row;min-height:34px;justify-content:flex-start;padding:0 0 0 34px}
+  .fc.r::after,.fc.l::after,.fc.d::after{content:"";position:absolute;left:18px;right:auto;top:3px;bottom:8px;width:2px;height:auto;margin:0;background:var(--ink);opacity:.55}
+  .fc.r::before,.fc.l::before,.fc.d::before{content:"";position:absolute;left:14px;right:auto;top:auto;bottom:1px;margin:0;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0;opacity:.55}
+}
+</style>
+  <div class="fday" style="--c:var(--d0)"><a class="fh" href="#d0130"><span class="fd">1/30 六</span><b>抵達，機場直達定山溪</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>桃園機場</b><small>05:00 起飛</small></div><div class="fc r" style="grid-area:1/2"><span>飛行</span></div><div class="fn" style="grid-area:1/3"><b>新千歲機場</b><small>09:40 落地，大箱寄放，午餐</small></div><div class="fc r" style="grid-area:1/4"><span>JR 6 分</span></div><div class="fn" style="grid-area:1/5"><b>千歲 AEON</b><small>採買三晚的零食、日用品</small></div><div class="fc d" style="grid-area:2/5"><span>JR（最晚 14:15）</span></div><div class="fn" style="grid-area:3/5"><b>新千歲國際線</b><small>拿行李，14:50 前到 1F 87 號站</small></div><div class="fc l" style="grid-area:3/4"><span>直達巴士 15:15</span></div><div class="fn" style="grid-area:3/3"><b>定山溪豪景酒店</b><small>約 17:10 到，和姐姐家會合</small></div></div></div>
+  <div class="fday" style="--c:var(--d1)"><a class="fh" href="#d0131"><span class="fd">1/31 日</span><b>三笠滑雪場玩雪</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>早餐、換好雪衣</small></div><div class="fc r" style="grid-area:1/2"><span>步行 7 分</span></div><div class="fn" style="grid-area:1/3"><b>三笠滑雪場</b><small>上午堆雪人、滑雪橇，雪橇免費借</small></div><div class="fc r" style="grid-area:1/4"><span>步行 7 分</span></div><div class="fn" style="grid-area:1/5"><b>定山溪豪景酒店</b><small>下午泡湯、玩泳池</small></div></div></div>
+  <div class="fday" style="--c:var(--d2)"><a class="fh" href="#d0201"><span class="fd">2/1 一</span><b>雪見泛舟＋足湯</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>睡飽、吃早餐、穿防寒衣</small></div><div class="fc r" style="grid-area:1/2"><span>步行</span></div><div class="fn" style="grid-area:1/3"><b>FRILUFTSLIV</b><small>11:15 報到，11:30 泛舟 90 分</small></div><div class="fc r" style="grid-area:1/4"><span>步行</span></div><div class="fn" style="grid-area:1/5"><b>定山溪豪景酒店</b><small>13:00 回來換衣服、泡湯</small></div><div class="fc d" style="grid-area:2/5"><span>步行 8 分</span></div><div class="fn" style="grid-area:3/5"><b>定山源泉公園</b><small>足湯、自己煮溫泉蛋</small></div><div class="fc l" style="grid-area:3/4"><span>步行</span></div><div class="fn" style="grid-area:3/3"><b>新・雪燈路</b><small>18:00–21:30，三晚任選一晚</small></div></div></div>
+  <div class="fday" style="--c:var(--d3)"><a class="fh" href="#d0202"><span class="fd">2/2 二</span><b>搭巴士直達小樽</b><span class="fs">住：Dormy Inn 小樽</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>09:40 退房</small></div><div class="fc r" style="grid-area:1/2"><span>步行 4 分</span></div><div class="fn" style="grid-area:1/3"><b>東2丁目巴士站</b><small>10:00 前一定要到</small></div><div class="fc r" style="grid-area:1/4"><span>巴士 70 分</span></div><div class="fn" style="grid-area:1/5"><b>小樽運河ターミナル</b><small>11:10 到</small></div><div class="fc d" style="grid-area:2/5"><span>步行 10 分</span></div><div class="fn" style="grid-area:3/5"><b>Dormy Inn 小樽</b><small>寄放行李、午餐</small></div><div class="fc l" style="grid-area:3/4"><span>步行</span></div><div class="fn" style="grid-area:3/3"><b>堺町通・小樽運河</b><small>下午逛街，16:45 日落點燈</small></div></div></div>
+  <div class="fday" style="--c:var(--d4)"><a class="fh" href="#d0203"><span class="fd">2/3 三</span><b>企鵝散步＋天狗山</b><span class="fs">住：Dormy Inn 小樽</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>小樽站前巴士總站</b><small>09:30 搭 3 號乘車處</small></div><div class="fc r" style="grid-area:1/2"><span>巴士 20–25 分</span></div><div class="fn" style="grid-area:1/3"><b>小樽水族館</b><small>10:00 開館，11:30 企鵝散步</small></div><div class="fc r" style="grid-area:1/4"><span>計程車 20 分</span></div><div class="fn" style="grid-area:1/5"><b>なかや</b><small>12:00 手打蕎麥</small></div><div class="fc d" style="grid-area:2/5"><span>計程車</span></div><div class="fn" style="grid-area:3/5"><b>天狗山</b><small>14:00 玩雪，傍晚看夜景</small></div><div class="fc l" style="grid-area:3/4"><span>公車</span></div><div class="fn" style="grid-area:3/3"><b>Dormy Inn 小樽</b><small>約 18:00 後回飯店</small></div></div></div>
+  <div class="fday" style="--c:var(--d5)"><a class="fh" href="#d0204"><span class="fd">2/4 四</span><b>回札幌，雪祭開幕夜</b><span class="fs">住：ibis Styles 札幌</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>小樽</b><small>上午補拍照、買伴手禮</small></div><div class="fc r" style="grid-area:1/2"><span>JR 快速 35 分</span></div><div class="fn" style="grid-area:1/3"><b>札幌站</b><small>兩家壁の穴午餐</small></div><div class="fc r" style="grid-area:1/4"><span>計程車</span></div><div class="fn" style="grid-area:1/5"><b>ibis Styles 札幌</b><small>入住</small></div><div class="fc d" style="grid-area:2/5"><span>步行 3–5 分</span></div><div class="fn" style="grid-area:3/5"><b>薄野會場</b><small>看冰雕，和姐姐家會合</small></div><div class="fc l" style="grid-area:3/4"><span>步行 12–15 分</span></div><div class="fn" style="grid-area:3/3"><b>大通會場</b><small>體力夠再去看點燈</small></div><div class="fc l" style="grid-area:3/2"><span>計程車</span></div><div class="fn" style="grid-area:3/1"><b>福の樹</b><small>兩家一起晚餐</small></div></div></div>
+  <div class="fday" style="--c:var(--d6)"><a class="fh" href="#d0205"><span class="fd">2/5 五</span><b>大通雪雕，下午休息</b><span class="fs">住：ibis Styles 札幌</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>ibis Styles 札幌</b><small>早餐</small></div><div class="fc r" style="grid-area:1/2"><span>地鐵 2 站</span></div><div class="fn" style="grid-area:1/3"><b>大通會場</b><small>上午兩家看雪雕，姐姐家先走</small></div><div class="fc r" style="grid-area:1/4"><span>地鐵</span></div><div class="fn" style="grid-area:1/5"><b>中午二選一</b><small>Veggy Way 或 TSUDOME 玩雪</small></div><div class="fc d" style="grid-area:2/5"><span>地鐵</span></div><div class="fn" style="grid-area:3/5"><b>ibis Styles 札幌</b><small>下午休息、整理行李</small></div></div></div>
+  <div class="fday" style="--c:var(--d7)"><a class="fh" href="#d0206"><span class="fd">2/6 六</span><b>回程</b></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>ibis Styles 札幌</b><small>06:30 包車出發</small></div><div class="fc r" style="grid-area:1/2"><span>包車 1 小時</span></div><div class="fn" style="grid-area:1/3"><b>新千歲國際線</b><small>退稅托運，10:40 起飛</small></div><div class="fc r" style="grid-area:1/4"><span>飛行</span></div><div class="fn" style="grid-area:1/5"><b>桃園機場</b><small>14:15 到</small></div></div></div>
+</section>
+<!--/flow-->
 <section id="days">
   <h2>每日行程</h2>
   <p class="note">餐食標籤：<span class="tag ok">可吃</span>有書面依據不用五辛　<span class="tag ask">要先問</span>打電話確認後才算數　<span class="tag no">難</span>查不到能吃的</p>
