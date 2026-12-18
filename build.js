@@ -13,5 +13,5 @@ function render(keep, drop) {
 
 fs.writeFileSync(path.join(__dirname, 'index.html'), render('me', 'sis'));
 fs.mkdirSync(path.join(__dirname, 'sister'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, 'sister', 'index.html'), render('sis', 'me').replace(/src="route\.jpg"/g, 'src="../route.jpg"'));
+fs.writeFileSync(path.join(__dirname, 'sister', 'index.html'), render('sis', 'me').replace(/src="route\.jpg"/g, 'src="../route.jpg"').replace(/src="icons\//g, 'src="../icons/'));
 console.log('built index.html, sister/index.html');

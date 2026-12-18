@@ -72,6 +72,8 @@ section>h2{font-size:24px;margin-bottom:14px}
 .plan .t{font-family:var(--f-mono);font-size:13px;color:var(--accent);padding-top:3px}
 .plan li>div{min-width:0}
 .note{font-size:14px;color:var(--muted)}
+.wx{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--warn-soft);border-left:4px solid var(--warn);font-size:14px;line-height:1.6}
+.wx span{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:var(--warn);color:var(--paper);font-size:12px;font-weight:700}
 .meals{margin-top:12px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
 .meal{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:15px}
 .meal>div{min-width:0}
@@ -214,7 +216,7 @@ html{scroll-behavior:smooth}
 <!--flow-->
 <section id="flow">
   <h2>每日總覽</h2>
-  <p class="note" style="margin-top:0">一天一張流程圖，點日期跳到當天的詳細行程。時間以下方詳細行程為準。</p>
+  <p class="note" style="margin-top:0">一天一張流程圖，點日期或小圖跳到當天的詳細行程。時間以下方詳細行程為準。</p>
 <style>
 #flow{--d0:#1d5d8f;--d1:#b8641c;--d2:#2f7a4d;--d3:#6a4c9c;--d4:#a8322d;--d5:#0e7c86;--d6:#8a6d1f;--d7:#3f5a7a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #flow{--d0:#7db4e3;--d1:#f0a65c;--d2:#7ccf9b;--d3:#b9a0e6;--d4:#f19a93;--d5:#6fd0d8;--d6:#e0c46a;--d7:#a7bdd6}}
@@ -240,7 +242,16 @@ html{scroll-behavior:smooth}
 .fc.d::after{content:"";position:absolute;left:50%;top:4px;bottom:9px;width:2px;background:var(--ink);opacity:.55}
 .fc.d::before{content:"";position:absolute;left:calc(50% - 4px);bottom:2px;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0;opacity:.55}
 .fc.d span{text-align:left}
+.fstrip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:4px 0 8px}
+.fstrip a{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 4px 8px;line-height:1.3;text-align:center}
+.fstrip img{width:100%;height:auto;border-radius:6px}
+.fstrip .sd{font-family:var(--f-mono);font-weight:700;font-size:13px;color:var(--accent);margin-top:4px}
+.fstrip .st{font-size:12.5px;font-weight:700}
+.fstrip .sw{position:absolute;top:4px;right:4px;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--warn);color:var(--paper)}
 @media (max-width:600px){
+  .fstrip{grid-template-columns:repeat(4,1fr)}
+  .fstrip[style*="--n:5"]{grid-template-columns:repeat(5,1fr)}
+  .fstrip[style*="--n:5"] .st{font-size:11.5px}
   .fg{grid-template-columns:1fr}
   .fg>*{grid-area:auto!important}
   .fn{text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
@@ -251,6 +262,7 @@ html{scroll-behavior:smooth}
   .fc.r::before,.fc.l::before,.fc.d::before{content:"";position:absolute;left:14px;right:auto;top:auto;bottom:1px;margin:0;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0;opacity:.55}
 }
 </style>
+  <div class="fstrip" style="--n:8"><a href="#d0130"><img src="icons/d5.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">1/30</span><span class="st">直達定山溪</span></a><a href="#d0131"><img src="icons/d6.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">1/31</span><span class="st">滑雪橇</span></a><a href="#d0201"><img src="icons/d7.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/1</span><span class="st">雪見泛舟</span><span class="sw">有備案</span></a><a href="#d0202"><img src="icons/d8.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/2</span><span class="st">巴士到小樽</span><span class="sw">有備案</span></a><a href="#d0203"><img src="icons/d9.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/3</span><span class="st">企鵝＋天狗</span><span class="sw">有備案</span></a><a href="#d0204"><img src="icons/d10.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/4</span><span class="st">雪祭開幕夜</span></a><a href="#d0205"><img src="icons/d11.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/5</span><span class="st">大通雪雕</span></a><a href="#d0206"><img src="icons/d12.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/6</span><span class="st">回程</span></a></div>
   <div class="fday" style="--c:var(--d0)"><a class="fh" href="#d0130"><span class="fd">1/30 六</span><b>抵達，機場直達定山溪</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>桃園機場</b><small>05:00 起飛</small></div><div class="fc r" style="grid-area:1/2"><span>飛行</span></div><div class="fn" style="grid-area:1/3"><b>新千歲機場</b><small>09:40 落地，大箱寄放，午餐</small></div><div class="fc r" style="grid-area:1/4"><span>JR 6 分</span></div><div class="fn" style="grid-area:1/5"><b>千歲 AEON</b><small>採買三晚的零食、日用品</small></div><div class="fc d" style="grid-area:2/5"><span>JR（最晚 14:15）</span></div><div class="fn" style="grid-area:3/5"><b>新千歲國際線</b><small>拿行李，14:50 前到 1F 87 號站</small></div><div class="fc l" style="grid-area:3/4"><span>直達巴士 15:15</span></div><div class="fn" style="grid-area:3/3"><b>定山溪豪景酒店</b><small>約 17:10 到，和姐姐家會合</small></div></div></div>
   <div class="fday" style="--c:var(--d1)"><a class="fh" href="#d0131"><span class="fd">1/31 日</span><b>三笠滑雪場玩雪</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>早餐、換好雪衣</small></div><div class="fc r" style="grid-area:1/2"><span>步行 7 分</span></div><div class="fn" style="grid-area:1/3"><b>三笠滑雪場</b><small>上午堆雪人、滑雪橇，雪橇免費借</small></div><div class="fc r" style="grid-area:1/4"><span>步行 7 分</span></div><div class="fn" style="grid-area:1/5"><b>定山溪豪景酒店</b><small>下午泡湯、玩泳池</small></div></div></div>
   <div class="fday" style="--c:var(--d2)"><a class="fh" href="#d0201"><span class="fd">2/1 一</span><b>雪見泛舟＋足湯</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>睡飽、吃早餐、穿防寒衣</small></div><div class="fc r" style="grid-area:1/2"><span>步行</span></div><div class="fn" style="grid-area:1/3"><b>FRILUFTSLIV</b><small>11:15 報到，11:30 泛舟 90 分</small></div><div class="fc r" style="grid-area:1/4"><span>步行</span></div><div class="fn" style="grid-area:1/5"><b>定山溪豪景酒店</b><small>13:00 回來換衣服、泡湯</small></div><div class="fc d" style="grid-area:2/5"><span>步行 8 分</span></div><div class="fn" style="grid-area:3/5"><b>定山源泉公園</b><small>足湯、自己煮溫泉蛋</small></div><div class="fc l" style="grid-area:3/4"><span>步行</span></div><div class="fn" style="grid-area:3/3"><b>新・雪燈路</b><small>18:00–21:30，三晚任選一晚</small></div></div></div>
@@ -301,7 +313,8 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0201">
     <div class="day-head"><div class="date"><span class="md">2/1</span><span class="wd">週一</span></div><div><h3>雪見泛舟＋足湯</h3><div class="where">定山溪溫泉街，兩家 8 人一起</div></div></div>
     <div class="day-body">
-      <ul class="plan">
+      <p class="wx"><span>天候差</span>河面結冰會改成<b>雪見之旅</b>：同樣價錢、同樣約 90 分、同一個集合地點。空拍要看當天天候，可能飛不了。</p>
+                  <ul class="plan">
         <li><span class="t">上午</span><div>睡飽，吃完早餐換好防寒衣物：雪衣褲、手套、毛帽、脖圍、厚襪、長筒防水雪靴（泛舟時可能要下水走一小段；改成雪見之旅會在淺灘和雪地走更多，小朋友也要長筒的）。沒有長筒雪靴就現場租，每雙 500 円。</div></li>
         <li><span class="t">11:15</span><div>走到「埜のてらす」裡的 FRILUFTSLIV 報到（定山渓温泉西 4 丁目），路滑就叫計程車。準時出發，<b>遲到不能參加就不退費、也不能改下一場</b>，寧可早到。臨時聯絡打電話或 WhatsApp <a class="mono" href="tel:+817015349272">+81-70-1534-9272</a>。 <a class="map" href="https://maps.app.goo.gl/Tvm5v4sHHt2LfNuj9" target="_blank" rel="noopener">地圖</a></div></li>
         <li><span class="t">11:30</span><div><b>雪見泛舟（已預約 8 人、已付款）</b>，約 90 分鐘。坐橡皮艇順著豐平川看雪景峽谷，水流平緩，不是激流；中途上河中小島烤火、烤棉花糖、玩雪。河邊沒有廁所，出發前先上。空拍已加購 10,000 円，<b>當天現場付現金</b>；GoPro 3,000 円想要再現場問；空拍看天候，可能飛不了。<br><b>河面結冰時可能改成「雪見之旅」</b>（業者當天依河況決定，價錢一樣、時間一樣約 90 分鐘、同一個地方集合）：船只用來在景點間移動，划船時間變短，改成冰面和淺灘健行、看冰瀑、營火烤棉花糖、拍紀念照，最後回起點玩雪橇。 <a href="https://www.friluftsliv.website/%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3/%E9%87%8E%E3%81%82%E3%81%9D%E3%81%B3/%E9%9B%AA%E8%A6%8B%E3%83%88%E3%83%AA%E3%83%83%E3%83%97/" target="_blank" rel="noopener">雪見之旅說明（日文）</a></div></li>
@@ -319,7 +332,8 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0202">
     <div class="day-head"><div class="date"><span class="md">2/2</span><span class="wd">週二</span></div><div><h3>搭巴士直達小樽</h3><div class="where">定山溪 → 小樽</div></div></div>
     <div class="day-body">
-      <ul class="plan">
+      <p class="wx"><span>天候差</span>大雪可能停駛：<b>當天早上看巴士官網或打 011-572-3131</b>。自己決定取消要在 08:00 前退款，停駛怎麼退以巴士公司公告為準。停駛就改走札幌：搭じょうてつ巴士到札幌站約 60～75 分（かっぱライナー號要預約），再搭 JR 快速到小樽約 35 分。8 人 8 個大箱搭一般巴士會很擠，可以考慮叫計程車。</p>
+                  <ul class="plan">
         <li><span class="t">09:40</span><div>退房，8 人拖行李走到巴士站「定山渓温泉東2丁目（ゆらく草庵横）」，走路約 4 分，路滑走慢一點。<b>10:00 前一定要到站</b>，巴士 10:00～10:10 之間經過，沒在站牌等就會直接開走。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%86%E3%82%89%E3%81%8F%E8%8D%89%E5%BA%B5" target="_blank" rel="noopener">地圖</a></div></li>
         <li><span class="t">10:00</span><div><b>かっぱリンク號（已訂好 5 大 3 小、已付款 16,900 円）</b>，代表人 NG WOEI MING。上車給司機看手機購票網站「已購買」裡的票券。每人可放 1 件大行李（50×60×120 公分、30 公斤以內，28 吋箱可以）。中途停札幌國際滑雪場，車程約 70 分。</div></li>
         <li><span class="t">11:10</span><div>到「小樽運河ターミナル」（不是小樽站前的巴士總站），到 Dormy Inn 走路約 10 分。拖大箱的話叫計程車比較輕鬆，8 人加 8 箱大概要兩台。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
@@ -338,7 +352,8 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0203">
     <div class="day-head"><div class="date"><span class="md">2/3</span><span class="wd">週三</span></div><div><h3>企鵝散步＋天狗山玩雪＋夜景</h3><div class="where">上午祝津水族館，下午天狗山</div></div></div>
     <div class="day-body">
-      <ul class="plan">
+      <p class="wx"><span>天候差</span>下大雪或企鵝狀況不好，企鵝散步可能取消，當天看水族館公告。天狗山看不到夜景，就只玩山腳的雪、早點回飯店。</p>
+                  <ul class="plan">
         <li><span class="t">09:30</span><div>小樽站前巴士總站 3 號乘車處搭中央巴士到「おたる水族館」站，約 20–25 分；8 個人也可以叫兩台計程車。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">地圖</a></div></li>
         <li><span class="t">10:00</span><div>小樽水族館開館（冬季 10:00～16:00），先逛館內。</div></li>
         <li><span class="t">11:30</span><div><b>企鵝雪中散步</b>，在海豚體育場（イルカスタジアム）前，約 10 分鐘。早 10～15 分到，讓小孩站前排。錯過的話 12:40 還有一場。</div></li>
