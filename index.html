@@ -74,6 +74,12 @@ section>h2{font-size:24px;margin-bottom:14px}
 .note{font-size:14px;color:var(--muted)}
 .wx{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--warn-soft);border-left:4px solid var(--warn);font-size:14px;line-height:1.6}
 .wx span{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:var(--warn);color:var(--paper);font-size:12px;font-weight:700}
+.wx summary,.more summary{cursor:pointer;font-weight:700}
+.wx p,.wx ol{margin:8px 0 0}
+.wx ol{padding-left:1.4em}
+.wx li{margin-bottom:6px}
+.more{margin-top:10px}
+.more p{margin:6px 0 0}
 .meals{margin-top:12px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
 .meal{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:15px}
 .meal>div{min-width:0}
@@ -84,12 +90,13 @@ section>h2{font-size:24px;margin-bottom:14px}
 .tag.no{background:var(--bad-soft);color:var(--bad)}
 
 .tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--muted);font-weight:500}
 tr.grp td{background:var(--accent-soft);color:var(--accent);font-weight:600}
 tr.sum td{font-weight:600}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:480px){th,td{padding:8px 6px;font-size:14px}td.num{font-size:12.5px}td.num:last-child{white-space:normal;min-width:76px}}
 tr:last-child td{border-bottom:0}
 
 .cards{display:grid;gap:12px}
@@ -139,7 +146,7 @@ html{scroll-behavior:smooth}
 <header class="hero">
   <div class="eyebrow">2027 · 1/30 → 2/6 · 8 DAYS</div>
   <h1>北海道雪國八日・我家</h1>
-  <p>我家 2 大 2 小（13、11 歲）。1/30 傍晚在定山溪的飯店和姐姐家（2 大 2 小）會合，兩家八人一起玩到 2/5 上午。輕鬆玩雪、不趕景點，全員蛋奶素（不吃五辛）。</p>
+  <p>我家 2 大 2 小（13、11 歲），1/30 傍晚在定山溪和姐姐家會合，一起玩到 2/4 晚上。全員蛋奶素，不吃五辛。</p>
   <div class="stays">
         <div class="stay"><b>定山溪豪景酒店</b><span>兩家 1/30–2/2 · 3 晚</span><div class="contact"><a class="mono" href="tel:0115983339">011-598-3339</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%E3%83%93%E3%83%A5%E3%83%BC%E3%83%9B%E3%83%86%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></div>
     <div class="stay"><b>Dormy Inn PREMIUM 小樽</b><span>兩家 2/2–2/4 · 2 晚</span><div class="contact"><a class="mono" href="tel:0134215489">0134-21-5489</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3PREMIUM%E5%B0%8F%E6%A8%BD" target="_blank" rel="noopener">地圖</a></div></div>
@@ -167,18 +174,17 @@ html{scroll-behavior:smooth}
     </svg>
   </figure>
   <ol class="steps" style="margin-top:12px">
-    <li><b>1/30 新千歲 → 定山溪：</b>在機場吃午餐、去千歲 AEON 買東西，15:15 搭機場直達巴士，傍晚在飯店和姐姐家會合，住 3 晚。</li>
-    <li><b>2/2 定山溪 → 小樽：</b>兩家搭かっぱリンク號巴士直達小樽運河，不經過札幌，住 2 晚。</li>
-    <li><b>2/4 小樽 → 札幌：</b>JR 快速，住 ibis Styles 2 晚。</li>
-    <li><b>2/6 札幌 → 新千歲：</b>包車 06:30 出發，10:40 起飛回台灣。</li>
+    <li><b>1/30 新千歲 → 定山溪：</b>機場直達巴士 15:15</li>
+    <li><b>2/2 定山溪 → 小樽：</b>かっぱリンク號巴士 10:00</li>
+    <li><b>2/4 小樽 → 札幌：</b>JR 快速</li>
+    <li><b>2/6 札幌 → 新千歲：</b>包車 06:30</li>
   </ol>
-  <p class="note">地圖只示意相對位置，距離沒有照比例。</p>
 </section>
 
 <!--flow-->
 <section id="flow">
   <h2>每日總覽</h2>
-  <p class="note" style="margin-top:0">一天一張流程圖，點日期或小圖跳到當天的詳細行程。時間以下方詳細行程為準。</p>
+  <p class="note" style="margin-top:0">點日期或小圖，跳到當天的行程。</p>
 <style>
 #flow{--d0:#1d5d8f;--d1:#b8641c;--d2:#2f7a4d;--d3:#6a4c9c;--d4:#a8322d;--d5:#0e7c86;--d6:#8a6d1f;--d7:#3f5a7a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #flow{--d0:#7db4e3;--d1:#f0a65c;--d2:#7ccf9b;--d3:#b9a0e6;--d4:#f19a93;--d5:#6fd0d8;--d6:#e0c46a;--d7:#a7bdd6}}
@@ -224,50 +230,56 @@ html{scroll-behavior:smooth}
   .fc.r::before,.fc.l::before,.fc.d::before{content:"";position:absolute;left:14px;right:auto;top:auto;bottom:1px;margin:0;border:5px solid transparent;border-top:8px solid var(--ink);border-bottom:0;opacity:.55}
 }
 </style>
-  <div class="fstrip" style="--n:8"><a href="#d0130"><img src="icons/d5.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">1/30</span><span class="st">直達定山溪</span><span class="sw">有備案</span></a><a href="#d0131"><img src="icons/d6.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">1/31</span><span class="st">滑雪橇</span></a><a href="#d0201"><img src="icons/d7.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/1</span><span class="st">雪見泛舟</span><span class="sw">有備案</span></a><a href="#d0202"><img src="icons/d8.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/2</span><span class="st">巴士到小樽</span><span class="sw">有備案</span></a><a href="#d0203"><img src="icons/d9.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/3</span><span class="st">企鵝＋天狗</span><span class="sw">有備案</span></a><a href="#d0204"><img src="icons/d10.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/4</span><span class="st">雪祭開幕夜</span><span class="sw">有備案</span></a><a href="#d0205"><img src="icons/d11.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/5</span><span class="st">大通雪雕</span></a><a href="#d0206"><img src="icons/d12.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/6</span><span class="st">回程</span></a></div>
+  <div class="fstrip" style="--n:8"><a href="#d0130"><img src="icons/d5.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">1/30</span><span class="st">直達定山溪</span><span class="sw">有備案</span></a><a href="#d0131"><img src="icons/d6.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">1/31</span><span class="st">滑雪橇</span></a><a href="#d0201"><img src="icons/d7.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/1</span><span class="st">雪見泛舟</span><span class="sw">有備案</span></a><a href="#d0202"><img src="icons/d8.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/2</span><span class="st">巴士到小樽</span><span class="sw">有備案</span></a><a href="#d0203"><img src="icons/d9.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/3</span><span class="st">企鵝＋天狗</span><span class="sw">有備案</span></a><a href="#d0204"><img src="icons/d10.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/4</span><span class="st">雪祭開幕夜</span><span class="sw">有備案</span></a><a href="#d0205"><img src="icons/d11.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/5</span><span class="st">大通雪雕</span></a><a href="#d0206"><img src="icons/d12.jpg" width="240" height="240" loading="lazy" alt=""><span class="sd">2/6</span><span class="st">回程</span><span class="sw">有備案</span></a></div>
   <div class="fday" style="--c:var(--d0)"><a class="fh" href="#d0130"><span class="fd">1/30 六</span><b>抵達，機場直達定山溪</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>桃園機場</b><small>05:00 起飛</small></div><div class="fc r" style="grid-area:1/2"><span>飛行</span></div><div class="fn" style="grid-area:1/3"><b>新千歲機場</b><small>09:40 落地，大箱寄放，午餐</small></div><div class="fc r" style="grid-area:1/4"><span>JR 6 分</span></div><div class="fn" style="grid-area:1/5"><b>千歲 AEON</b><small>採買三晚的零食、日用品</small></div><div class="fc d" style="grid-area:2/5"><span>JR（最晚 14:15）</span></div><div class="fn" style="grid-area:3/5"><b>新千歲國際線</b><small>拿行李，14:50 前到 1F 87 號站</small></div><div class="fc l" style="grid-area:3/4"><span>直達巴士 15:15</span></div><div class="fn" style="grid-area:3/3"><b>定山溪豪景酒店</b><small>約 17:10 到，和姐姐家會合</small></div></div></div>
   <div class="fday" style="--c:var(--d1)"><a class="fh" href="#d0131"><span class="fd">1/31 日</span><b>三笠滑雪場玩雪</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>早餐、換好雪衣</small></div><div class="fc r" style="grid-area:1/2"><span>步行 7 分</span></div><div class="fn" style="grid-area:1/3"><b>三笠滑雪場</b><small>上午堆雪人、滑雪橇，雪橇免費借</small></div><div class="fc r" style="grid-area:1/4"><span>步行 7 分</span></div><div class="fn" style="grid-area:1/5"><b>定山溪豪景酒店</b><small>下午泡湯、玩泳池</small></div></div></div>
   <div class="fday" style="--c:var(--d2)"><a class="fh" href="#d0201"><span class="fd">2/1 一</span><b>雪見泛舟＋足湯</b><span class="fs">住：定山溪豪景</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>睡飽、吃早餐、穿防寒衣</small></div><div class="fc r" style="grid-area:1/2"><span>步行</span></div><div class="fn" style="grid-area:1/3"><b>FRILUFTSLIV</b><small>11:15 報到，11:30 泛舟 90 分</small></div><div class="fc r" style="grid-area:1/4"><span>步行</span></div><div class="fn" style="grid-area:1/5"><b>定山溪豪景酒店</b><small>13:00 回來換衣服、泡湯</small></div><div class="fc d" style="grid-area:2/5"><span>步行 8 分</span></div><div class="fn" style="grid-area:3/5"><b>定山源泉公園</b><small>足湯、自己煮溫泉蛋</small></div><div class="fc l" style="grid-area:3/4"><span>步行</span></div><div class="fn" style="grid-area:3/3"><b>新・雪燈路</b><small>18:00–21:30，三晚任選一晚</small></div></div></div>
   <div class="fday" style="--c:var(--d3)"><a class="fh" href="#d0202"><span class="fd">2/2 二</span><b>搭巴士直達小樽</b><span class="fs">住：Dormy Inn 小樽</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>定山溪豪景酒店</b><small>09:40 退房</small></div><div class="fc r" style="grid-area:1/2"><span>步行 4 分</span></div><div class="fn" style="grid-area:1/3"><b>東2丁目巴士站</b><small>10:00 前一定要到</small></div><div class="fc r" style="grid-area:1/4"><span>巴士 70 分</span></div><div class="fn" style="grid-area:1/5"><b>小樽運河ターミナル</b><small>11:10 到</small></div><div class="fc d" style="grid-area:2/5"><span>步行 10 分</span></div><div class="fn" style="grid-area:3/5"><b>Dormy Inn 小樽</b><small>寄放行李、午餐</small></div><div class="fc l" style="grid-area:3/4"><span>步行</span></div><div class="fn" style="grid-area:3/3"><b>堺町通・小樽運河</b><small>下午逛街，16:45 日落點燈</small></div></div></div>
   <div class="fday" style="--c:var(--d4)"><a class="fh" href="#d0203"><span class="fd">2/3 三</span><b>企鵝散步＋天狗山</b><span class="fs">住：Dormy Inn 小樽</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>小樽站前巴士總站</b><small>09:30 搭 3 號乘車處</small></div><div class="fc r" style="grid-area:1/2"><span>巴士 20–25 分</span></div><div class="fn" style="grid-area:1/3"><b>小樽水族館</b><small>10:00 開館，11:30 企鵝散步</small></div><div class="fc r" style="grid-area:1/4"><span>計程車 20 分</span></div><div class="fn" style="grid-area:1/5"><b>なかや</b><small>12:00 手打蕎麥</small></div><div class="fc d" style="grid-area:2/5"><span>計程車</span></div><div class="fn" style="grid-area:3/5"><b>天狗山</b><small>14:00 玩雪，傍晚看夜景</small></div><div class="fc l" style="grid-area:3/4"><span>公車</span></div><div class="fn" style="grid-area:3/3"><b>Dormy Inn 小樽</b><small>約 18:00 後回飯店</small></div></div></div>
-  <div class="fday" style="--c:var(--d5)"><a class="fh" href="#d0204"><span class="fd">2/4 四</span><b>回札幌，雪祭開幕夜</b><span class="fs">住：ibis Styles 札幌</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>小樽</b><small>上午補拍照、買伴手禮</small></div><div class="fc r" style="grid-area:1/2"><span>JR 快速 35 分</span></div><div class="fn" style="grid-area:1/3"><b>札幌站</b><small>兩家壁の穴午餐</small></div><div class="fc r" style="grid-area:1/4"><span>計程車</span></div><div class="fn" style="grid-area:1/5"><b>ibis Styles 札幌</b><small>入住</small></div><div class="fc d" style="grid-area:2/5"><span>步行 3–5 分</span></div><div class="fn" style="grid-area:3/5"><b>薄野會場</b><small>看冰雕，和姐姐家會合</small></div><div class="fc l" style="grid-area:3/4"><span>步行 12–15 分</span></div><div class="fn" style="grid-area:3/3"><b>大通會場</b><small>體力夠再去看點燈</small></div><div class="fc l" style="grid-area:3/2"><span>計程車</span></div><div class="fn" style="grid-area:3/1"><b>福の樹</b><small>兩家一起晚餐</small></div></div></div>
-  <div class="fday" style="--c:var(--d6)"><a class="fh" href="#d0205"><span class="fd">2/5 五</span><b>大通雪雕，下午休息</b><span class="fs">住：ibis Styles 札幌</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>ibis Styles 札幌</b><small>早餐</small></div><div class="fc r" style="grid-area:1/2"><span>地鐵 2 站</span></div><div class="fn" style="grid-area:1/3"><b>大通會場</b><small>上午兩家看雪雕，姐姐家先走</small></div><div class="fc r" style="grid-area:1/4"><span>地鐵</span></div><div class="fn" style="grid-area:1/5"><b>中午二選一</b><small>Veggy Way 或 TSUDOME 玩雪</small></div><div class="fc d" style="grid-area:2/5"><span>地鐵</span></div><div class="fn" style="grid-area:3/5"><b>ibis Styles 札幌</b><small>下午休息、整理行李</small></div></div></div>
-  <div class="fday" style="--c:var(--d7)"><a class="fh" href="#d0206"><span class="fd">2/6 六</span><b>回程</b></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>ibis Styles 札幌</b><small>06:30 包車出發</small></div><div class="fc r" style="grid-area:1/2"><span>包車 1 小時</span></div><div class="fn" style="grid-area:1/3"><b>新千歲國際線</b><small>退稅托運，10:40 起飛</small></div><div class="fc r" style="grid-area:1/4"><span>飛行</span></div><div class="fn" style="grid-area:1/5"><b>桃園機場</b><small>14:15 到</small></div></div></div>
+  <div class="fday" style="--c:var(--d5)"><a class="fh" href="#d0204"><span class="fd">2/4 四</span><b>回札幌，雪祭開幕夜</b><span class="fs">住：ibis Styles 札幌</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>小樽</b><small>上午補拍照、買伴手禮</small></div><div class="fc r" style="grid-area:1/2"><span>JR 快速 35 分</span></div><div class="fn" style="grid-area:1/3"><b>札幌站</b><small>兩家壁の穴午餐</small></div><div class="fc r" style="grid-area:1/4"><span>計程車</span></div><div class="fn" style="grid-area:1/5"><b>ibis Styles 札幌</b><small>入住</small></div><div class="fc d" style="grid-area:2/5"><span>步行 3–5 分</span></div><div class="fn" style="grid-area:3/5"><b>薄野會場</b><small>看冰雕，和姐姐家會合</small></div><div class="fc l" style="grid-area:3/4"><span>計程車</span></div><div class="fn" style="grid-area:3/3"><b>福の樹</b><small>18:00 左右，兩家一起晚餐</small></div><div class="fc l" style="grid-area:3/2"><span>計程車</span></div><div class="fn" style="grid-area:3/1"><b>大通會場</b><small>體力夠再去，2/5 還能看</small></div></div></div>
+  <div class="fday" style="--c:var(--d6)"><a class="fh" href="#d0205"><span class="fd">2/5 五</span><b>大通雪雕，下午休息</b><span class="fs">住：ibis Styles 札幌</span></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>ibis Styles 札幌</b><small>早餐</small></div><div class="fc r" style="grid-area:1/2"><span>地鐵 2 站</span></div><div class="fn" style="grid-area:1/3"><b>大通會場</b><small>上午看大型雪雕</small></div><div class="fc r" style="grid-area:1/4"><span>地鐵</span></div><div class="fn" style="grid-area:1/5"><b>中午二選一</b><small>Veggy Way 或 TSUDOME 玩雪</small></div><div class="fc d" style="grid-area:2/5"><span>地鐵</span></div><div class="fn" style="grid-area:3/5"><b>ibis Styles 札幌</b><small>下午休息、整理行李</small></div></div></div>
+  <div class="fday" style="--c:var(--d7)"><a class="fh" href="#d0206"><span class="fd">2/6 六</span><b>回台灣</b></a><div class="fg"><div class="fn" style="grid-area:1/1"><b>ibis Styles 札幌</b><small>06:30 包車出發</small></div><div class="fc r" style="grid-area:1/2"><span>包車 1 小時</span></div><div class="fn" style="grid-area:1/3"><b>新千歲國際線</b><small>退稅托運，10:40 起飛</small></div><div class="fc r" style="grid-area:1/4"><span>飛行</span></div><div class="fn" style="grid-area:1/5"><b>桃園機場</b><small>14:15 到</small></div></div></div>
 </section>
 <!--/flow-->
 
 <section>
   <h2>出發前一定要知道</h2>
   <div class="alerts">
-    <div class="alert"><b>定山溪飯店吃飯要自己挑。</b>12/12 電話問過：早晚餐都是自助餐，飯店<b>無法事先準備素食</b>。餐檯只標示 7 大過敏原和核桃、蜂蜜、腰果，<b>沒有標示柴魚高湯和蔥蒜五辛</b>，看不出來的菜就先不拿，或拿<a href="#card">日文卡</a>問現場人員。官網 FAQ 也寫明不能帶食物飲料進館（館內商店買的可以）。</div>
-    <div class="alert"><b>春節撞上雪祭，會很擠。</b>2027 台灣春節連假 2/4–2/10，剛好跟札幌雪祭 2/4–2/11 重疊。餐廳一律先訂位，機場要早到。</div>
-    <div class="alert"><b>回程 2/6 06:30 出發。</b>大年初一的機場人多，包車清晨從飯店門口出發；前一晚先辦好退房結帳。姐姐家早一天（2/5）回台灣。</div>
-    <div class="alert"><b>機上餐要先訂素。</b>去回程都在出發前 24～48 小時向航空公司訂「東方素食」(VOML)，不含五辛，但也不含蛋奶。</div>
+    <div class="alert"><b>定山溪飯店吃飯要自己挑。</b>早晚餐都是自助餐，<b>無法事先準備素食</b>，也<b>沒有標示柴魚高湯和五辛</b>。看不出來的先不拿，或拿<a href="#card">日文卡</a>問。外面的食物飲料不能帶進館。</div>
+    <div class="alert"><b>春節撞上雪祭，會很擠。</b>雪祭 2/4–2/11，餐廳一律先訂位，機場要早到。</div>
+    <div class="alert"><b>回程 2/6 早上 06:30 包車出發，</b>前一晚先退房結帳。</div>
+    <div class="alert"><b>機上素食要先訂。</b>去回程都最晚出發前 48 小時訂好「東方素食」(VOML)，不含五辛，也不含蛋奶。</div>
   </div>
 </section>
 
 
-
-
 <section id="days">
   <h2>每日行程</h2>
-  <p class="note">餐食標籤：<span class="tag ok">可吃</span>有書面依據不用五辛　<span class="tag ask">要先問</span>打電話確認後才算數　<span class="tag no">難</span>查不到能吃的</p>
+  <p class="note"><span class="tag ok">可吃</span>有依據不用五辛　<span class="tag ask">要先問</span>打電話確認才算　<span class="tag no">難</span>查不到能吃的</p>
 
   <article class="day" id="d0130">
-    <div class="day-head"><div class="date"><span class="md">1/30</span><span class="wd">週六</span></div><div><h3>抵達，機場直達定山溪</h3><div class="where">新千歲 → 千歲 AEON → 定山溪，在飯店和姐姐家會合</div></div></div>
+    <div class="day-head"><div class="date"><span class="md">1/30</span><span class="wd">週六</span></div><div><h3>抵達，機場直達定山溪</h3><div class="where">新千歲 → 千歲 AEON → 定山溪</div></div></div>
     <div class="day-body">
-      <p class="wx"><span>天候差</span>直達巴士停不停駛，當天早上看<a href="https://x.com/cooptravel_sap" target="_blank" rel="noopener">巴士公司的 X</a>；停駛全額退費，客服週六不接電話，要打預約完成時給的當日電話。停駛的話，照順序試：<br><b>1.</b> 千歲 AEON 不去了，搭 JR 到札幌站（約 40 分）。先打 011-598-3339 問飯店，能不能一起搭姐姐家那班 14:00 接駁車（要預約）。<br><b>2.</b> 接駁車沒位子或趕不上：地鐵南北線坐到終點真駒內站，轉 12J 或 12H 巴士（往定山渓温泉），在「定山渓温泉東2丁目」下車，走約 4 分。從札幌站算起約 70 分、等車另計，不用預約。週六約 30 分一班，17:00 後變成一小時一班，<b>末班 20:20</b>；大雪也可能停，先打 011-572-3131 問。<br><b>3.</b> JR 也停：看高速公路有沒有開，有開就搭往札幌市區的機場巴士（約 10～15 分一班），在「南3条すすきの」下車（約 65 分），轉地鐵南北線到真駒內，再照第 2 步搭巴士。要接上末班車，下午 5 點半前就要上機場巴士。計程車平時一台約 24,000 円、100 分，大雪會更久。<br><b>4.</b> 都出不去：住機場裡的飯店，國內線 <a href="https://www.air-terminal-hotel.jp/" target="_blank" rel="noopener">Air Terminal Hotel</a> 0123-45-6677、國際線 <a href="https://www.portom.jp/jp/" target="_blank" rel="noopener">Portom</a> 0123-45-6012，房間會很搶手，早點打。也要打給豪景說當天到不了。</p>
+      <details class="wx"><summary><span>天候差</span>直達巴士停駛怎麼辦</summary>
+        <p>當天早上看<a href="https://x.com/cooptravel_sap" target="_blank" rel="noopener">巴士公司的 X</a>，停駛全額退費。要問就打預約完成時給的當日電話。</p>
+        <ol>
+          <li><b>搭姐姐家的接駁車：</b>先打 011-598-3339 問有沒有位子。不去 AEON，直接搭 JR 到札幌站（約 40 分），14:00 發車。</li>
+          <li><b>搭一般巴士：</b>札幌站搭地鐵南北線到真駒內，轉 12J 或 12H，在「定山渓温泉東2丁目」下車。約 70 分，<b>末班 20:20</b>。大雪也可能停，先打 011-572-3131。</li>
+          <li><b>JR 停、高速公路有開：</b>搭機場巴士到「南3条すすきの」（約 65 分），轉南北線到真駒內，接第 2 步。下午 5 點半前要上車。</li>
+          <li><b>都走不了：</b>住機場，<a href="https://www.air-terminal-hotel.jp/" target="_blank" rel="noopener">Air Terminal Hotel</a> 0123-45-6677 或 <a href="https://www.portom.jp/jp/" target="_blank" rel="noopener">Portom</a> 0123-45-6012，並通知豪景。</li>
+        </ol>
+      </details>
       <ul class="plan">
-        <li><span class="t">10:40</span><div>出關。大箱寄放國際線 2F「シズナイロゴス」（9:00–18:00，不論大小每件 880 円），只帶隨身包。3F 的人工寄放只開到 14:00，來不及拿。</div></li>
-        <li><span class="t">11:15</span><div>走國際線和國內線之間的連通道到國內線 3F，meer lounge（道產小麥義大利麵，11:00 開）吃午餐。菜單有無肉的義大利麵和比薩，但醬料可能有洋蔥大蒜，那道橄欖油辣椒麵有炸蒜片不能點。也可以到國內線 2F 的 asombroso! 外帶薯條（11:00–17:00），有純素口味，但有蒜味美乃滋，點之前要問。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">12:45</span><div>機場地下的 JR 站搭到千歲站（2 站約 6 分，大人 290、兒童 140 円），南口走 4 分到 AEON 千歲店（1F 食品超市 8:00–21:45）。接下來三晚的飯店不准帶外食，這趟買日用品、零食、伴手禮，還有 2/2 到小樽晚上可能用得到的乾糧。大箱已經寄放，買的東西要塞得進隨身包或大箱。週六結帳可能要排隊。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%8D%83%E6%AD%B3%E5%BA%97" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">14:15</span><div>最晚搭這班 JR 回機場，能早一班更好。到國際線 2F 拿行李，14:50 前到國際線 1F 巴士站（87 號）。車程約 2 小時、車上沒有廁所，上車前先帶小孩上廁所。</div></li>
-        <li><span class="t">15:15</span><div>搭「定山溪溫泉 Liner」直達巴士，<b>在「定山渓温泉東2丁目」站下車</b>（約 17:06），走約 4 分到飯店。國內線 15:18 也能上車，但行李寄放在國際線，從國際線上車比較順。全車預約制，一天只有這一班，前一天 18:00 截止。我家 3 大 1 小（13 歲算大人）12,250 円，每人可放 1 件大箱。飛機誤點沒搭上會全額退費。車上沒有廁所。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%E3%83%93%E3%83%A5%E3%83%BC%E3%83%9B%E3%83%86%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">晚上</span><div>和姐姐家在飯店會合，泡湯、吃晚餐，早點睡。凌晨就出門，小孩一定累。</div></li>
+        <li><span class="t">10:40</span><div>出關，大箱寄放國際線 2F「シズナイロゴス」（9:00–18:00，每件 880 円）。</div></li>
+        <li><span class="t">11:15</span><div>國內線 3F meer lounge 午餐。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">12:45</span><div>JR 到千歲站（約 6 分），南口走 4 分到 AEON，買日用品、零食和 2/2 晚上的乾糧。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%8D%83%E6%AD%B3%E5%BA%97" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">14:15</span><div>最晚搭這班 JR 回機場。拿行李、上廁所，<b>14:50 前到國際線 1F 87 號站</b>。</div></li>
+        <li><span class="t">15:15</span><div>定山溪溫泉 Liner，約 2 小時，<b>車上沒有廁所</b>。在<b>「定山渓温泉東2丁目」下車</b>（約 17:06），走 4 分到飯店。一天只有這一班，要預約。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%E3%83%93%E3%83%A5%E3%83%BC%E3%83%9B%E3%83%86%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">晚上</span><div>和姐姐家會合，吃晚餐、泡湯。</div></li>
       </ul>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>meer lounge（新千歲國內線 3F）。官網沒有素食說明，醬料是自製的，要問能不能「ニンニク・玉ねぎ抜き」，電話 0123-45-1000。做不到就改買機場便利商店的鹽飯糰、麵包。AEON 買的食物不能帶進飯店房間吃（豪景不准帶外食），只買路上吃的或日用品。</div></div>
-        <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>飯店自助餐，無法事先準備素食，現場自己挑（見上方「出發前一定要知道」）。</div></div>
+        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>meer lounge，問能不能「ニンニク・玉ねぎ抜き」，電話 0123-45-1000。不行就買鹽飯糰、麵包。</div></div>
+        <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>飯店自助餐，自己挑。</div></div>
       </div>
     </div>
   </article>
@@ -276,12 +288,11 @@ html{scroll-behavior:smooth}
     <div class="day-head"><div class="date"><span class="md">1/31</span><span class="wd">週日</span></div><div><h3>三笠滑雪場玩雪</h3><div class="where">定山溪，飯店走路約 7 分</div></div></div>
     <div class="day-body">
       <ul class="plan">
-        <li><span class="t">上午</span><div>走到定山溪三笠滑雪場：家庭用的緩坡，沒有纜椅，雪橇免費借。堆雪人、打雪仗、滑雪橇。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%20%E4%B8%89%E7%AC%A0%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">上午</span><div>三笠滑雪場堆雪人、滑雪橇，雪橇免費借。營業時間先打 011-598-2173 確認。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%20%E4%B8%89%E7%AC%A0%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4" target="_blank" rel="noopener">地圖</a></div></li>
         <li><span class="t">下午</span><div>回飯店泡湯、玩泳池。</div></li>
       </ul>
-      <p class="note">營業時間只查到 2018 年資料（9:00–16:00），要打電話確認 011-598-2173。2/1 中午要去雪見泛舟（見下一天）。</p>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag no">難</span>定山溪溫泉街查不到素食店，飯店又不准帶外食，所以便利商店買的也不能帶回房間吃。要問飯店：館內有沒有午餐能做素、館內商店賣什麼。</div></div>
+        <div class="meal"><span class="k">午</span><div><span class="tag no">難</span>附近查不到素食店，先問飯店館內有什麼能吃。</div></div>
         <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>飯店自助餐。</div></div>
       </div>
     </div>
@@ -290,17 +301,16 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0201">
     <div class="day-head"><div class="date"><span class="md">2/1</span><span class="wd">週一</span></div><div><h3>雪見泛舟＋足湯</h3><div class="where">定山溪溫泉街，兩家 8 人一起</div></div></div>
     <div class="day-body">
-      <p class="wx"><span>天候差</span>河面結冰會改成<b>雪見之旅</b>或<b>雪見之旅2</b>，業者當天看河況決定，照樣 11:30 集合。空拍要看當天天候，可能飛不了。</p>
-                  <ul class="plan">
-        <li><span class="t">上午</span><div>睡飽，吃完早餐換好防寒衣物：雪衣褲、手套、毛帽、脖圍、厚襪、長筒防水雪靴（泛舟時可能要下水走一小段；改成雪見之旅會在淺灘和雪地走更多，小朋友也要長筒的）。沒有長筒雪靴就現場租，每雙 500 円。</div></li>
-        <li><span class="t">11:15</span><div>走到「埜のてらす」裡的 FRILUFTSLIV 報到（定山渓温泉西 4 丁目），路滑就叫計程車。準時出發，<b>遲到不能參加就不退費、也不能改下一場</b>，寧可早到。臨時聯絡打電話或 WhatsApp <a class="mono" href="tel:+817015349272">+81-70-1534-9272</a>。 <a class="map" href="https://maps.app.goo.gl/Tvm5v4sHHt2LfNuj9" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">11:30</span><div><b>雪見泛舟（已預約 8 人、已付款）</b>，約 90 分鐘。坐橡皮艇順著豐平川看雪景峽谷，水流平緩，不是激流；中途上河中小島烤火、烤棉花糖、玩雪。河邊沒有廁所，出發前先上。空拍已加購 10,000 円，<b>當天現場付現金</b>；GoPro 3,000 円想要再現場問；空拍看天候，可能飛不了。<br><b>河面結冰時可能改成「雪見之旅」</b>（業者當天依河況決定，價錢一樣、時間一樣約 90 分鐘、同一個地方集合）：船只用來在景點間移動，划船時間變短，改成冰面和淺灘健行、看冰瀑、營火烤棉花糖、拍紀念照，最後回起點玩雪橇。<br><b>冰結得更多時，可能改成「雪見之旅2」</b>（12/26 業者來信）：橡皮艇改在同一片水域繞一圈，冰上散步、看冰瀑、玩雪橇、營火烤棉花糖都還有，空拍也能加購。信裡沒寫價錢和時間長度。 <a href="https://www.friluftsliv.website/%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3/%E9%87%8E%E3%81%82%E3%81%9D%E3%81%B3/%E9%9B%AA%E8%A6%8B%E3%83%88%E3%83%AA%E3%83%83%E3%83%97/" target="_blank" rel="noopener">雪見之旅說明（日文）</a></div></li>
-        <li><span class="t">下午</span><div>約 13:00 結束，回飯店換衣服、泡湯暖身。之後去定山源泉公園（飯店走約 8 分，7:00–21:00，免費）泡足湯，自備小毛巾擦腳；旁邊的「おんたまの湯」可以用源泉自己煮溫泉蛋，生蛋在附近商店買。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%BA%90%E6%B3%89%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">晚上</span><div>「新・雪燈路 2027」（1/20–2/28，18:00–21:30，21:15 最後入場，免費）：定山源泉公園、月見橋，加上只有住宿客能進的定山溪神社夜間特別參拜，要帶飯店發的招待券（入住時跟櫃台拿）。住定山溪的三個晚上都可以去，看小孩精神挑一晚。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%E7%A5%9E%E7%A4%BE" target="_blank" rel="noopener">地圖</a></div></li>
+      <p class="wx"><span>天候差</span>河面結冰會改成<b>雪見之旅</b>或<b>雪見之旅2</b>：划船變少，多了冰上散步、看冰瀑、玩雪橇。當天由業者決定，照樣 11:30 集合。</p>
+      <ul class="plan">
+        <li><span class="t">上午</span><div>吃飽早餐，穿雪衣褲、手套、毛帽、厚襪和<b>長筒防水雪靴</b>（可現場租，每雙 500 円）。</div></li>
+        <li><span class="t">11:15</span><div>到「埜のてらす」的 FRILUFTSLIV 報到，先上廁所。<b>遲到不能參加，也不退費。</b>電話／WhatsApp <a class="mono" href="tel:+817015349272">+81-70-1534-9272</a> <a class="map" href="https://maps.app.goo.gl/Tvm5v4sHHt2LfNuj9" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">11:30</span><div><b>雪見泛舟（8 人，已付款）</b>，約 90 分，水流平緩，中途烤棉花糖。空拍 10,000 円<b>當天付現金</b>，天候不好可能飛不了。</div></li>
+        <li><span class="t">下午</span><div>約 13:00 回飯店換衣服、泡湯。再走 8 分到定山源泉公園泡足湯（免費，到 21:00），自備小毛巾，可以煮溫泉蛋。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%BA%90%E6%B3%89%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">晚上</span><div>新・雪燈路（18:00–21:30，21:15 最後入場，免費）。神社要帶飯店發的招待券。三晚任選一晚。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9A%E5%B1%B1%E6%B8%93%E7%A5%9E%E7%A4%BE" target="_blank" rel="noopener">地圖</a></div></li>
       </ul>
-      <p class="note">網路上常推的二見吊橋冬季不能通行，2026～2027 年二見公園又在施工，2 月去不了，不要排。</p>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag no">難</span>同 1/31。泛舟 13:00 才結束，中午會比較晚吃，先吃飽早餐，口袋帶點小零食。</div></div>
+        <div class="meal"><span class="k">午</span><div><span class="tag no">難</span>同 1/31。會比較晚吃，口袋帶點零食。</div></div>
         <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>飯店自助餐。</div></div>
       </div>
     </div>
@@ -309,19 +319,21 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0202">
     <div class="day-head"><div class="date"><span class="md">2/2</span><span class="wd">週二</span></div><div><h3>搭巴士直達小樽</h3><div class="where">定山溪 → 小樽</div></div></div>
     <div class="day-body">
-      <p class="wx"><span>天候差</span>大雪可能停駛：<b>當天早上看巴士官網或打 011-572-3131</b>。自己決定取消要在 08:00 前退款，停駛怎麼退以巴士公司公告為準。停駛就改走札幌：搭じょうてつ巴士到札幌站約 60～75 分（かっぱライナー號要預約），再搭 JR 快速到小樽約 35 分。8 人 8 個大箱搭一般巴士會很擠，可以考慮叫計程車。</p>
-                  <ul class="plan">
-        <li><span class="t">09:40</span><div>退房，8 人拖行李走到巴士站「定山渓温泉東2丁目（ゆらく草庵横）」，走路約 4 分，路滑走慢一點。<b>10:00 前一定要到站</b>，巴士 10:00～10:10 之間經過，沒在站牌等就會直接開走。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%86%E3%82%89%E3%81%8F%E8%8D%89%E5%BA%B5" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">10:00</span><div><b>かっぱリンク號（已訂好 5 大 3 小、已付款 16,900 円）</b>，代表人 NG WOEI MING。上車給司機看手機購票網站「已購買」裡的票券。每人可放 1 件大行李（50×60×120 公分、30 公斤以內，28 吋箱可以）。中途停札幌國際滑雪場，車程約 70 分。</div></li>
-        <li><span class="t">11:10</span><div>到「小樽運河ターミナル」（不是小樽站前的巴士總站），到 Dormy Inn 走路約 10 分。拖大箱的話叫計程車比較輕鬆，8 人加 8 箱大概要兩台。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">11:30</span><div>到小樽 Dormy Inn（小樽站前 1 分）寄放行李，走去小樽站旁吃午餐。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%BC%E3%83%9F%E3%83%BC%E3%82%A4%E3%83%B3PREMIUM%E5%B0%8F%E6%A8%BD" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">下午</span><div>放好行李，逛堺町通、甜點店（看成分有沒有ゼラチン）。堺町通上的 LeTAO PATHOS（咖啡廳 10:00–18:00）、北菓楼小樽本館（10:00–18:00，冬天沒有年輪蛋糕套餐）、六花亭小樽運河店（10:00–18:00，有內用）都在這一帶。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%20%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">傍晚</span><div>小樽運河，日落（約 16:45）到點燈拍照，拍完早點回飯店。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3" target="_blank" rel="noopener">地圖</a></div></li>
+      <details class="wx"><summary><span>天候差</span>巴士停駛怎麼辦</summary>
+        <p>當天早上看<a href="https://www.jotetsu.co.jp/bus/kappalink/zh-tw/index.html" target="_blank" rel="noopener">巴士官網</a>或打 011-572-3131。自己要取消，<b>08:00 前</b>在購票網站退款。</p>
+        <p>停駛就先搭じょうてつ巴士到札幌站（60～75 分），再搭 JR 快速到小樽（約 35 分）。大箱多，可以考慮計程車。</p>
+      </details>
+      <ul class="plan">
+        <li><span class="t">09:40</span><div>退房，走 4 分到「定山渓温泉東2丁目（ゆらく草庵横）」。<b>10:00 前一定要到</b>，沒人等車就直接開走。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%86%E3%82%89%E3%81%8F%E8%8D%89%E5%BA%B5" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">10:00</span><div><b>かっぱリンク號（8 人，已付款）</b>，約 70 分。給司機看手機票券，代表人 NG WOEI MING。每人可放 1 件大箱。中途停滑雪場，不要下車。</div></li>
+        <li><span class="t">11:10</span><div>到「小樽運河ターミナル」，走 10 分到 Dormy Inn 寄放行李；搭計程車大概要兩台。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">12:00</span><div>小樽站旁的藪半午餐。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%97%AA%E5%8D%8A%20%E5%B0%8F%E6%A8%BD" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">下午</span><div>逛堺町通、甜點店（LeTAO、北菓楼、六花亭，都到 18:00），注意有沒有ゼラチン。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%20%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">傍晚</span><div>小樽運河，約 16:45 日落點燈。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3" target="_blank" rel="noopener">地圖</a></div></li>
       </ul>
-      <p class="note">かっぱリンク號是今年新開的路線，2/1～2/28 每天只有一班。<b>2/2 早上 08:00 以前可以在購票網站退款</b>；大雪可能停駛，當天早上看官網或打 011-572-3131 問。巴士票的「大人」是 12 歲以上，跟泛舟的 13 歲不一樣。中午到小樽是 Dormy Inn 入住前，記得先問能不能寄放行李。 <a href="https://www.jotetsu.co.jp/bus/kappalink/zh-tw/index.html" target="_blank" rel="noopener">巴士官網</a></p>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>藪半（小樽站旁蕎麥麵）可改昆布湯底，要問能不能不放蔥。</div></div>
-        <div class="meal"><span class="k">晚</span><div><span class="tag no">難</span>小樽查不到晚上可靠的店。中午吃得順利，晚上可再去藪半。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%97%AA%E5%8D%8A%20%E5%B0%8F%E6%A8%BD" target="_blank" rel="noopener">地圖</a> 備案：便利商店買回 Dormy Inn 房間吃（入住時確認可以）。</div></div>
+        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>藪半，可改昆布湯底，問能不能不放蔥。</div></div>
+        <div class="meal"><span class="k">晚</span><div><span class="tag no">難</span>再去藪半，或便利商店買回房間吃。</div></div>
       </div>
     </div>
   </article>
@@ -329,21 +341,19 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0203">
     <div class="day-head"><div class="date"><span class="md">2/3</span><span class="wd">週三</span></div><div><h3>企鵝散步＋天狗山玩雪＋夜景</h3><div class="where">上午祝津水族館，下午天狗山</div></div></div>
     <div class="day-body">
-      <p class="wx"><span>天候差</span>下大雪或企鵝狀況不好，企鵝散步可能取消，當天看水族館公告。天狗山看不到夜景，就只玩山腳的雪、早點回飯店。</p>
-                  <ul class="plan">
-        <li><span class="t">09:30</span><div>小樽站前巴士總站 3 號乘車處搭中央巴士到「おたる水族館」站，約 20–25 分；8 個人也可以叫兩台計程車。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">10:00</span><div>小樽水族館開館（冬季 10:00～16:00），先逛館內。</div></li>
-        <li><span class="t">11:30</span><div><b>企鵝雪中散步</b>，在海豚體育場（イルカスタジアム）前，約 10 分鐘。早 10～15 分到，讓小孩站前排。錯過的話 12:40 還有一場。</div></li>
-        <li><span class="t">12:00</span><div>叫兩台計程車從水族館到なかや吃手打蕎麥（祝津到住ノ江，約 20 分）。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E3%82%84%20%E5%B0%8F%E6%A8%BD%20%E4%BD%8F%E3%83%8E%E6%B1%9F%20%E8%95%8E%E9%BA%A6" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">13:30</span><div>吃完直接叫兩台計程車到天狗山纜車站，不必回小樽站。（從小樽站去的話：4 號月台搭 9 號公車，約 17–20 分，每小時 2–3 班。） <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%B0%8F%E6%A8%BD%E5%B8%82%E6%9C%80%E4%B8%8A2%E4%B8%81%E7%9B%AE16-15" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">14:00</span><div>玩 Snow Park 1～1.5 小時：雪橇 1 小時 500 円、雪地甜甜圈 1 小時 1,000 円，入場免費。</div></li>
-        <li><span class="t">16:30</span><div>搭纜車上山，看日落（約 16:45）接著看夜景，17:30～18:00 下山，搭公車回小樽站。</div></li>
+      <p class="wx"><span>天候差</span>企鵝散步可能取消，當天看水族館公告。天狗山看不到夜景就早點回飯店。</p>
+      <ul class="plan">
+        <li><span class="t">09:30</span><div>小樽站前巴士總站 3 號乘車處，搭 20–25 分到「おたる水族館」。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%82%8B%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">10:00</span><div>水族館開館。大人 1,300、國中小 500 円。</div></li>
+        <li><span class="t">11:30</span><div><b>企鵝雪中散步</b>，約 10 分，在海豚體育場前。提早 10～15 分卡位，錯過還有 12:40。</div></li>
+        <li><span class="t">12:00</span><div>兩台計程車到なかや吃蕎麥，約 20 分。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E3%82%84%20%E5%B0%8F%E6%A8%BD%20%E4%BD%8F%E3%83%8E%E6%B1%9F%20%E8%95%8E%E9%BA%A6" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">13:30</span><div>計程車到天狗山纜車站。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%B0%8F%E6%A8%BD%E5%B8%82%E6%9C%80%E4%B8%8A2%E4%B8%81%E7%9B%AE16-15" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">14:00</span><div>Snow Park：雪橇 500 円、雪地甜甜圈 1,000 円（各 1 小時）。</div></li>
+        <li><span class="t">16:30</span><div>纜車上山看日落、夜景（來回大人 2,000、兒童 1,000 円，國中生算大人）。17:30～18:00 下山，公車回小樽站。</div></li>
       </ul>
-      <p class="note">企鵝雪中散步只在冬季營業期間（2026/12/12～2027/2/23），每天 11:30、12:40、13:30、14:40 四場，下大雪或企鵝狀況不好可能取消，當天看館方公告。水族館冬季票價大人（高中以上）1,300、國中小 500 円，出發前再看官網。</p>
-      <p class="note">Snow Park 在山頂還是山腳，官網沒寫清楚，打 0134-33-7381 問。纜車來回大人 2,000、兒童 1,000 円（國中生算大人）。零下又風大，不要在戶外待太久，多帶一雙手套。</p>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>なかや：純素蕎麥，有五葷抜き菜單的紀錄。只收現金，營業日各來源不一致，一定要打電話。公休的話改去藪半。</div></div>
-        <div class="meal"><span class="k">晚</span><div><span class="tag no">難</span>小樽查不到晚上可靠的店。藪半，或便利商店買回 Dormy Inn 房間吃。</div></div>
+        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>なかや，<b>只收現金</b>，一定要先打電話。公休就去藪半，再從小樽站 4 號月台搭 9 號公車到天狗山。</div></div>
+        <div class="meal"><span class="k">晚</span><div><span class="tag no">難</span>藪半，或便利商店買回房間吃。</div></div>
       </div>
     </div>
   </article>
@@ -351,47 +361,54 @@ html{scroll-behavior:smooth}
   <article class="day" id="d0204">
     <div class="day-head"><div class="date"><span class="md">2/4</span><span class="wd">週四</span></div><div><h3>回札幌，雪祭開幕夜</h3><div class="where">小樽 → 札幌中島公園</div></div></div>
     <div class="day-body">
-      <p class="wx"><span>天候差</span>早上先看<a href="https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html" target="_blank" rel="noopener">JR 運行（繁中）</a>和<a href="https://www.chuo-bus.co.jp/support/stop/?ope=list" target="_blank" rel="noopener">中央巴士運行</a>。這天不用趕飛機，等雪小一點再走也可以。<br><b>JR 停、高速公路有開</b>：在小樽站前總站搭「高速小樽號」到札幌，約 60～70 分，大人 730 円，白天約 10～20 分一班。不能訂位，大箱放行李艙，8 人可能要分兩班。<br><b>兩個都停</b>：不要硬走。先問 Dormy Inn 能不能多住一晚，再打給札幌的飯店說會晚到。</p>
+      <details class="wx"><summary><span>天候差</span>JR 停駛怎麼辦</summary>
+        <p>早上先看<a href="https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html" target="_blank" rel="noopener">JR 運行</a>和<a href="https://www.chuo-bus.co.jp/support/stop/?ope=list" target="_blank" rel="noopener">中央巴士運行</a>。不用趕飛機，等雪小一點再走也可以。</p>
+        <p><b>高速公路有開：</b>小樽站前搭「高速小樽號」到札幌，60～70 分，大人 730 円，不能訂位，8 人可能要分兩班。</p>
+        <p><b>兩個都停：</b>先問 Dormy Inn 能不能多住一晚，再通知札幌的飯店。</p>
+      </details>
       <ul class="plan">
         <li><span class="t">上午</span><div>小樽補拍照、買伴手禮。</div></li>
-        <li><span class="t">午後</span><div>JR 快速到札幌站（約 35 分）。大箱先放車站的大型置物櫃或行李寄放處（數量有限），兩家一起在壁の穴吃午餐，吃完再拿行李各回飯店。一般計程車只坐 4 人、放 2 個大箱，大箱多的話要叫 2 台。雪祭期間車站排班會很長。我家搭計程車到 ibis Styles。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%83%93%E3%82%B9%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%BA%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">晚上</span><div>走路 3–5 分到薄野會場（薄野站一帶的大馬路）看冰雕（60 座，燈亮到 23:00），和姐姐家約在薄野站會合，時間當天再約； <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E9%A7%85%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a> 體力夠再走 12–15 分到大通會場看點燈（燈亮到 22:00）。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E9%80%9A%E8%A5%BF5%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">午後</span><div>JR 快速到札幌站（約 35 分），大箱放東大廳北側（近北口）的<a href="https://www.jrhokkaido.co.jp/CM/Info/news_tc/pdf/storage_202612_tc.pdf" target="_blank" rel="noopener">行李暫存處</a>：10:00–19:30，每件 1,000 円，<b>不收現金</b>。兩家一起吃壁の穴，拿行李後搭計程車到 ibis Styles，大箱多要叫 2 台。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%83%93%E3%82%B9%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%BA%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">晚上</span><div>走 3–5 分到薄野會場看冰雕（燈到 23:00），兩家在薄野站會合。18:00 左右一起搭計程車去福の樹。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E9%A7%85%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a><br>吃完搭計程車到大通會場看雪雕（燈到 22:00）。累了就先回飯店，2/5 還能看。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E9%80%9A%E8%A5%BF5%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地圖</a></div></li>
       </ul>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>到札幌站兩家就在壁の穴吃（Stellar Place 6F，車站裡），要訂位。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A3%81%E3%81%AE%E7%A9%B4%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" target="_blank" rel="noopener">地圖</a></div></div>
-        <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>福の樹「蔬食番茄拉麵」不用五辛，只有這一道，點餐要講清楚。依據是 2021–2022 年的報導，要再確認。兩家從薄野會場搭計程車過去。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%96%AC%E8%86%B3%20%E7%A6%8F%E3%81%AE%E6%A8%B9%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="meal"><span class="k">午</span><div><span class="tag ask">要先問</span>壁の穴（Stellar Place 6F），要訂位。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A3%81%E3%81%AE%E7%A9%B4%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>福の樹（到 21:00），兩家搭計程車去，只能點「蔬食番茄拉麵」。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%96%AC%E8%86%B3%20%E7%A6%8F%E3%81%AE%E6%A8%B9%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></div></div>
       </div>
     </div>
   </article>
 
   <article class="day" id="d0205">
-    <div class="day-head"><div class="date"><span class="md">2/5</span><span class="wd">週五</span></div><div><h3>大通雪雕，下午休息</h3><div class="where">札幌市區，年夜飯不另外安排</div></div></div>
+    <div class="day-head"><div class="date"><span class="md">2/5</span><span class="wd">週五</span></div><div><h3>大通雪雕，下午休息</h3><div class="where">札幌市區，姐姐家今天回台灣</div></div></div>
     <div class="day-body">
       <ul class="plan">
-        <li><span class="t">上午</span><div>兩家早點到大通會場看大型雪雕（南北線中島公園 → 大通 2 站）。姐姐家約 10:00 先離開去機場。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E9%80%9A%E8%A5%BF5%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">看點</span><div><b>大通看什麼</b>（由東往西）：1 丁目大型雪滑梯（長約 40 公尺）、6 丁目吉伊卡哇、8 丁目松本城、10 丁目星際大戰、11 丁目雪初音，還有國際雪雕比賽現場雕刻（2/4–2/6）。孩子想溜滑梯，這裡就有，不一定要去 TSUDOME。</div></li>
-        <li><span class="t">中午</span><div>二選一。<b>A</b>：搭東西線到円山公園站吃 Veggy Way。<b>B</b>：去 TSUDOME 玩雪會場（滑雪道、雪上泛舟，10:00–16:00，有些設施會提早截止；南北線轉東豐線到榮町，再搭接駁車，單程約 45 分以上）， <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%81%A9%E3%83%BC%E3%82%80%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a> 午餐在大通或札幌站吃。兩地方向相反，不要同一天都去。</div></li>
+        <li><span class="t">上午</span><div>南北線 2 站到大通會場：1 丁目雪滑梯、6 丁目吉伊卡哇、8 丁目松本城、10 丁目星際大戰、11 丁目雪初音。滑梯的時間和身高限制，出發前查。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E9%80%9A%E8%A5%BF5%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">中午</span><div>二選一，方向相反不要都去。<br><b>A：</b>東西線到円山公園站吃 Veggy Way。<br><b>B：</b>TSUDOME 玩雪（10:00–16:00，部分設施提早截止）。南北線轉東豐線到榮町，再搭接駁車，單程 45 分以上。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%81%A9%E3%83%BC%E3%82%80%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></div></li>
         <li><span class="t">下午</span><div>回飯店休息、整理行李，買隔天早餐。</div></li>
-        <li><span class="t">晚上</span><div>想逛街：COCONO SUSUKINO（南 4 西 4，走約 8 分）地下 2 樓有ダイイチ超市、2 樓有 DAISO；MEGA ドン・キホーテ 狸小路本店（南 3 西 4，走約 10 分）24 小時營業、退稅要帶護照正本，就在有屋頂的狸小路商店街上，整條街藥妝、伴手禮店很多。隔天 06:30 就要出發，早點回飯店。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">晚上</span><div>想逛街就去狸小路的 MEGA ドン・キホーテ（走 10 分，24 小時），退稅帶護照正本。隔天 06:30 出發，早點回來。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地圖</a></div></li>
       </ul>
       <div class="meals">
-        <div class="meal"><span class="k">午</span><div><span class="tag ok">可吃</span>選 A：Veggy Way（円山公園站走 1–3 分）。選 B：<span class="tag ask">要先問</span>壁の穴。</div></div>
-        <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>壁の穴（札幌站），或再去福の樹。</div></div>
+        <div class="meal"><span class="k">午</span><div>A：<span class="tag ok">可吃</span>Veggy Way。B：<span class="tag ask">要先問</span>壁の穴。</div></div>
+        <div class="meal"><span class="k">晚</span><div><span class="tag ask">要先問</span>壁の穴或福の樹。</div></div>
       </div>
     </div>
   </article>
 
   <article class="day" id="d0206">
-    <div class="day-head"><div class="date"><span class="md">2/6</span><span class="wd">週六</span></div><div><h3>回程</h3><div class="where">札幌 → 新千歲</div></div></div>
+    <div class="day-head"><div class="date"><span class="md">2/6</span><span class="wd">週六</span></div><div><h3>回台灣</h3><div class="where">札幌 → 新千歲，不排行程</div></div></div>
     <div class="day-body">
+      <details class="wx"><summary><span>天候差</span>大雪怎麼去機場</summary>
+        <p><b>包車不來、高速公路有開：</b>搭薄野的機場巴士，5:34 起約 10～15 分一班，4 人約 5,250 円，不能預約。</p>
+        <p><b>高速公路封閉：</b>改看<a href="https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html" target="_blank" rel="noopener">JR 運行</a>。JR 也停就先聯絡航空公司。</p>
+        <p><b>前幾天就預報大雪：</b>考慮 2/5 晚上改住機場或千歲。</p>
+      </details>
       <ul class="plan">
-        <li><span class="t">06:30</span><div>包車從飯店門口出發，約 1 小時到國際線。前一晚先退房結帳，存好司機的聯絡方式。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
-        <li><span class="t">07:30</span><div>有買退稅商品的話，<b>先到 3 樓退稅機辦好才能托運</b>，行李和商品都帶著（<a href="#tax">流程</a>）。</div></li>
+        <li><span class="t">06:30</span><div>包車從飯店門口出發，約 1 小時到國際線。先存好司機的聯絡方式。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地圖</a></div></li>
+        <li><span class="t">07:30</span><div>有退稅商品，<b>先到 3 樓退稅機辦好才能托運</b>（<a href="#tax">流程</a>）。</div></li>
         <li><span class="t">10:40</span><div>起飛，14:15 到桃園。</div></li>
       </ul>
-      <p class="note">備案：薄野機場直達巴士，清晨 5:34 起約 10～15 分一班，我家 4 人約 5,250 円，不能預約，要拖行李走一段。大雪封高速公路時，巴士和包車都走不了，改看<a href="https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html" target="_blank" rel="noopener">JR 運行（繁中）</a>；JR 也停就先聯絡航空公司。前幾天就預報大雪的話，考慮 2/5 晚上改住機場或千歲。</p>
       <div class="meals">
-        <div class="meal"><span class="k">早</span><div><span class="tag ok">可吃</span>前一晚買好的麵包、鹽飯糰，在房間吃。</div></div>
+        <div class="meal"><span class="k">早</span><div><span class="tag ok">可吃</span>前一晚買好的麵包、鹽飯糰。</div></div>
       </div>
     </div>
   </article>
@@ -399,93 +416,59 @@ html{scroll-behavior:smooth}
 
 <section id="food">
   <h2>不吃五辛的素食餐廳</h2>
-  <p>定山溪、小樽和 ibis三家飯店走路 10 分鐘內，都找不到確定不用五辛的店。下面是有書面依據的幾家，營業時間與座位都要先打電話問。</p>
+  <p>每家都要先打電話確認營業和座位。</p>
   <div class="cards">
     <div class="rest">
-      <h3>Veggy Way</h3><div class="jp">Holistic Bio Cafe Veggy Way · 札幌円山</div>
+      <h3>Veggy Way <span class="tag ok">可吃</span></h3><div class="jp">札幌円山 · 円山公園站走 1–3 分 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Veggy%20Way%20%E6%9C%AD%E5%B9%8C%20%E5%A4%A7%E9%80%9A%E8%A5%BF27%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地圖</a></div>
       <dl>
-        <dt>依據</dt><dd>札幌觀光協會官網寫明不用五葷，全店純素。最可靠。</dd>
-        <dt>時間</dt><dd>11:30–18:00（餐點最後點餐 17:00），沒有晚餐；公休看官網每月公告</dd>
-        <dt>地址</dt><dd>中央區大通西 27 丁目 2-3，地下鐵円山公園站走 1–3 分 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Veggy%20Way%20%E6%9C%AD%E5%B9%8C%20%E5%A4%A7%E9%80%9A%E8%A5%BF27%E4%B8%81%E7%9B%AE" target="_blank" rel="noopener">地圖</a></dd>
-        <dt>電話</dt><dd class="mono">011-624-7632</dd>
-        <dt>訂位</dt><dd><a href="https://veggy-way.com/reserve/" target="_blank" rel="noopener">官網訂位表單</a>，店面小，一定要訂</dd>
-        <dt>網友推</dt><dd>大豆肉排漢堡（很高、外酥內嫩）、味噌拉麵、純素冰淇淋。店員很親切，會認真介紹餐點（日本素食交流會，2026/11）</dd>
+        <dt>依據</dt><dd>札幌觀光協會寫明不用五葷，全店純素，最可靠。</dd>
+        <dt>時間</dt><dd>11:30–18:00（最後點餐 17:00），公休看官網</dd>
+        <dt>訂位</dt><dd><a href="https://veggy-way.com/reserve/" target="_blank" rel="noopener">線上訂位</a>，一定要訂。<span class="mono">011-624-7632</span></dd>
+        <dt>網友推</dt><dd>大豆肉排漢堡、味噌拉麵、純素冰淇淋</dd>
       </dl>
     </div>
     <div class="rest">
-      <h3>福の樹</h3><div class="jp">薬膳 福の樹 · 札幌南 4 西 10</div>
+      <h3>福の樹 <span class="tag ask">要先問</span></h3><div class="jp">札幌南 4 西 10 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%96%AC%E8%86%B3%20%E7%A6%8F%E3%81%AE%E6%A8%B9%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></div>
       <dl>
-        <dt>依據</dt><dd>「蔬食番茄拉麵」不用肉、魚、乳製品和五葷（2021–2022 年報導，要再確認）。只有這道，招牌是蝦湯拉麵。</dd>
-        <dt>時間</dt><dd>平日 11:30–15:00、17:00–21:00；週六日 11:30–21:00；週一公休</dd>
-        <dt>電話</dt><dd class="mono">011-511-3055 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%96%AC%E8%86%B3%20%E7%A6%8F%E3%81%AE%E6%A8%B9%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></dd>
+        <dt>依據</dt><dd>只有「蔬食番茄拉麵」不用五葷（2021–2022 年報導，要再確認）。</dd>
+        <dt>時間</dt><dd>平日 11:30–15:00、17:00–21:00；週末 11:30–21:00；週一休</dd>
+        <dt>電話</dt><dd class="mono">011-511-3055</dd>
       </dl>
     </div>
     <div class="rest">
-      <h3>なかや</h3><div class="jp">手打蕎麥 · 小樽住ノ江</div>
+      <h3>なかや <span class="tag ask">要先問</span></h3><div class="jp">手打蕎麥 · 小樽住ノ江 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E3%82%84%20%E5%B0%8F%E6%A8%BD%20%E4%BD%8F%E3%83%8E%E6%B1%9F%20%E8%95%8E%E9%BA%A6" target="_blank" rel="noopener">地圖</a></div>
       <dl>
-        <dt>依據</dt><dd>素食店清單寫「有五葷與酒精抜き的菜單」，HappyCow 標為純素（2026-07 仍有評論）。</dd>
-        <dt>時間</dt><dd>只有午餐，營業日各來源不一致</dd>
-        <dt>電話</dt><dd class="mono">0134-25-2511 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%8B%E3%82%84%20%E5%B0%8F%E6%A8%BD%20%E4%BD%8F%E3%83%8E%E6%B1%9F%20%E8%95%8E%E9%BA%A6" target="_blank" rel="noopener">地圖</a></dd>
-        <dt>付款</dt><dd>只收現金</dd>
+        <dt>依據</dt><dd>素食清單寫有五葷抜き的菜單。</dd>
+        <dt>時間</dt><dd>只有午餐，營業日要問。只收現金</dd>
+        <dt>電話</dt><dd class="mono">0134-25-2511</dd>
       </dl>
     </div>
     <div class="rest">
-      <h3>壁の穴</h3><div class="jp">義大利麵 · 札幌站 Stellar Place 6F</div>
+      <h3>壁の穴 <span class="tag ask">要先問</span></h3><div class="jp">義大利麵 · 札幌站 Stellar Place 6F <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A3%81%E3%81%AE%E7%A9%B4%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" target="_blank" rel="noopener">地圖</a></div>
       <dl>
-        <dt>依據</dt><dd>只有一份素食清單寫「ベジタリアン、五葷抜きに対応」，沒有其他佐證，要電話確認。Google 地圖上這個電話的店名是 Buco di Muro，打電話時順便確認清單上的做法還適用。訂位網站 Hot Pepper 寫「因設施因素臨時休業」（2026/10 更新），公司頁面沒提，<b>一定要先打電話</b>；休業的話，2/4 午餐改在車站買鹽飯糰、麵包，2/5 改去 Veggy Way 或福の樹。</dd>
-        <dt>電話</dt><dd class="mono">011-209-5107 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A3%81%E3%81%AE%E7%A9%B4%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" target="_blank" rel="noopener">地圖</a></dd>
+        <dt>依據</dt><dd>只有一份素食清單寫可做五葷抜き。訂位網站寫臨時休業，<b>一定要先打電話</b>。沒開就在車站買鹽飯糰、麵包。</dd>
+        <dt>電話</dt><dd class="mono">011-209-5107</dd>
       </dl>
     </div>
   </div>
-  <h3 style="margin-top:22px;font-size:18px">網友推薦的素食店（還沒確認五辛）</h3>
-  <p class="note">這幾家是網路上的札幌素食推薦。Vegan（全素）只代表不用肉、蛋、奶，日本的全素料理常用洋蔥和大蒜，所以正餐都要先問過能不能不放五辛，才算能吃。</p>
-  <div class="cards">
-    <div class="rest">
-      <h3>一粒庵 <span class="tag ask">要先問</span></h3><div class="jp">札幌一粒庵 · 拉麵 · 北 4 西 1 ホクレンビル B1</div>
-      <dl>
-        <dt>說明</dt><dd>素食拉麵<b>要事先預約</b>（HappyCow）。札幌站南口走路約 2 分。湯底很可能有蔥蒜，預約時要問能不能做成不含五辛。</dd>
-        <dt>時間</dt><dd>時段複雜，週二大致公休</dd>
-        <dt>電話</dt><dd class="mono">011-219-3199 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E4%B8%80%E7%B2%92%E5%BA%B5" target="_blank" rel="noopener">地圖</a></dd>
-      </dl>
-    </div>
-    <div class="rest">
-      <h3>TERRA <span class="tag ask">要先問</span></h3><div class="jp">TERRA Farm to Table · 南 9 西 2（薄野南邊）</div>
-      <dl>
-        <dt>說明</dt><dd>有全素菜單，可當晚餐備案。</dd>
-        <dt>地圖</dt><dd><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=TERRA%20Farm%20to%20Table%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></dd>
-      </dl>
-    </div>
-    <div class="rest">
-      <h3>Organic plus <span class="tag ask">要先問</span></h3><div class="jp">オーガニックプラス · 南 3 西 6（狸小路附近）</div>
-      <dl>
-        <dt>說明</dt><dd>有全素菜單，可當晚餐備案。</dd>
-        <dt>時間</dt><dd>只開晚上 17:30–22:00</dd>
-        <dt>地圖</dt><dd><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Organic%20plus%20%E6%9C%AD%E5%B9%8C%20%E5%8D%973%E6%9D%A1%E8%A5%BF6" target="_blank" rel="noopener">地圖</a></dd>
-      </dl>
-    </div>
-    <div class="rest">
-      <h3>神宮茶屋 <span class="tag ask">點心</span></h3><div class="jp">北海道神宮境內</div>
-      <dl>
-        <dt>說明</dt><dd>現烤「判官さま」福餅，紅豆內餡，甜點比較不用擔心五辛。從 Veggy Way 走過去約 15–20 分，円山那天可以順便吃。</dd>
-        <dt>地圖</dt><dd><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE%20%E7%A5%9E%E5%AE%AE%E8%8C%B6%E5%B1%8B" target="_blank" rel="noopener">地圖</a></dd>
-      </dl>
-    </div>
-    <div class="rest">
-      <h3>A Happy Pancake <span class="tag ask">點心</span></h3><div class="jp">幸せのパンケーキ 大通店 · 南 1 西 4 第 21 Big 大樓 2F</div>
-      <dl>
-        <dt>說明</dt><dd>舒芙蕾鬆餅，有蛋奶素選項，大通站旁逛街時方便。熱門店，建議先上網預約。</dd>
-        <dt>地圖</dt><dd><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B8%E3%81%9B%E3%81%AE%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD%20%E6%9C%AD%E5%B9%8C%E5%A4%A7%E9%80%9A" target="_blank" rel="noopener">地圖</a></dd>
-      </dl>
-    </div>
-  </div>
-  <h3 style="margin-top:22px;font-size:18px">飯店早餐與便利商店</h3>
+  <h3 class="sub">備選（還沒確認五辛）</h3>
+  <p class="note">日本的全素料理常用洋蔥、大蒜，正餐都要先問。</p>
   <ul class="plain">
-    <li>三家飯店的早餐都沒有素食說明，只能自己挑白飯、現做蛋、麵包、水果、優格。醬料、湯、炒菜都可能有五辛或柴魚。</li>
-    <li>Dormy Inn 小樽早餐大人 3,000、小學生 1,500 円，以海鮮丼為主；宵夜拉麵是雞豬湯頭，不能吃。</li>
-    <li>ibis Styles 早餐大人 2,500、小學生 1,250 円。</li>
-    <li>便利商店挑「塩むすび」（鹽飯糰）。昆布、梅子口味常有柴魚，納豆醬包也有。</li>
-    <li>成分表看到這些就不能吃：ネギ、玉ねぎ、にんにく、ニラ、らっきょう、オニオン、ガーリック、あさつき、エシャロット、コンソメ、ブイヨン、かつお、魚介エキス、チキンエキス、ポークエキス、ラード、ゼラチン。</li>
+    <li><b>一粒庵：</b>札幌站旁的拉麵，素食要事先預約，週二大致公休。<span class="mono">011-219-3199</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E4%B8%80%E7%B2%92%E5%BA%B5" target="_blank" rel="noopener">地圖</a></li>
+    <li><b>TERRA：</b>薄野南邊，有全素菜單。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=TERRA%20Farm%20to%20Table%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">地圖</a></li>
+    <li><b>Organic plus：</b>狸小路附近，有全素菜單，只開 17:30–22:00。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Organic%20plus%20%E6%9C%AD%E5%B9%8C%20%E5%8D%973%E6%9D%A1%E8%A5%BF6" target="_blank" rel="noopener">地圖</a></li>
+    <li><b>神宮茶屋（點心）：</b>北海道神宮的紅豆福餅。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE%20%E7%A5%9E%E5%AE%AE%E8%8C%B6%E5%B1%8B" target="_blank" rel="noopener">地圖</a></li>
+    <li><b>A Happy Pancake（點心）：</b>大通的舒芙蕾鬆餅，有蛋奶素選項，建議預約。 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B8%E3%81%9B%E3%81%AE%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD%20%E6%9C%AD%E5%B9%8C%E5%A4%A7%E9%80%9A" target="_blank" rel="noopener">地圖</a></li>
   </ul>
+  <h3 class="sub">飯店早餐與便利商店</h3>
+  <ul class="plain">
+    <li>早餐都沒有素食說明，挑白飯、現做蛋、麵包、水果、優格。</li>
+    <li>早餐價格（大人／小學生）：Dormy Inn 3,000／1,500 円，ibis 2,500／1,250 円。Dormy Inn 的宵夜拉麵是雞豬湯頭，不能吃。</li>
+    <li>便利商店挑「塩むすび」（鹽飯糰）。昆布、梅子口味和納豆醬包常有柴魚。</li>
+  </ul>
+  <details class="more"><summary>成分表看到這些不能吃</summary>
+    <p>ネギ、玉ねぎ、にんにく、ニラ、らっきょう、オニオン、ガーリック、あさつき、エシャロット、コンソメ、ブイヨン、かつお、魚介エキス、チキンエキス、ポークエキス、ラード、ゼラチン。</p>
+  </details>
 </section>
 
 <section id="card">
@@ -504,74 +487,70 @@ html{scroll-behavior:smooth}
   <h2>入境與退稅</h2>
   <h3 class="sub">Visit Japan Web（入境用）</h3>
   <ul class="plain">
-    <li><b>一週前先建好帳號、填護照資料，出門前一天（我家 1/29、姐姐家 1/26）核對後截圖。</b>兩家都是 05:00 的飛機，到機場才填來不及。官方只要求抵達入境審查前填好；資料改了要重新產生 QR Code。</li>
-    <li>入境和海關已經合成一個 QR Code，<b>每個人都有自己一個，小孩也要</b>。排隊時每個人的都要拿得出來，截圖可以，先存進手機。</li>
-    <li>同一個帳號可以登錄家人一起填。我們兩家不同戶，能不能用同一個帳號沒查到，建議各家用各家的帳號。</li>
-    <li>新千歲有海關電子閘門，每個人要自己操作；身高未滿 100 公分才能由家人陪同。小孩沒有手機的話，大人先把他們的 QR Code 準備好，現場問工作人員怎麼過。</li>
+    <li><b>一週前填好，出門前一天（1/29）核對後截圖。</b>資料改了要重新產生 QR Code。</li>
+    <li><b>每個人一個 QR Code，小孩也要。</b>一個帳號可以填全家，兩家各用各的。</li>
   </ul>
-  <h3 class="sub" id="tax" style="scroll-margin-top:70px">買東西退稅（2026/11/1 起的新制）</h3>
-  <p>以前結帳時直接免稅，現在<b>一律先付含稅價，出境時海關確認過才退</b>。</p>
+  <h3 class="sub" id="tax" style="scroll-margin-top:70px">買東西退稅（2026/11/1 起新制）</h3>
+  <p><b>先付含稅價，回程在機場才退。</b></p>
   <ol class="steps">
-    <li><b>買的時候：</b>同一人、同一家店、同一天，未稅滿 5,000 円才能辦。出示護照，並當場問清楚怎麼退款，每家店不一樣。</li>
-    <li><b>買了以後：</b>吃掉或用掉就不能退，所以要退稅的零食別先開。<b>同一張收據少一件，整張都不退。</b>購買日起 90 天內要帶出境，我們這趟不會超過。</li>
-    <li><b>回程到機場（姐姐家 2/5、我家 2/6）：</b>行李先不要托運，連商品一起帶到新千歲國際線 3 樓，到退稅機掃護照。綠燈就完成，紅燈要拿商品給海關看。退稅機 6:00 開始可以用。</li>
-    <li><b>辦完才能托運：</b>托運後就拿不回來辦了。也可以用 Visit Japan Web 線上辦，但要人在國際線出境大廳、安檢前，連機場專用無線網路才能辦，在家辦不了。</li>
+    <li><b>買的時候：</b>同一人、同店、同一天，未稅滿 5,000 円。用大人的護照買，問清楚怎麼退款。</li>
+    <li><b>買了以後：</b>先別拆。<b>同一張收據少一件，整張都不退。</b></li>
+    <li><b>回程（2/6）：</b>行李先不托運，連商品帶到國際線 3 樓退稅機（6:00 起）掃護照。綠燈完成，紅燈給海關看商品。</li>
+    <li><b>辦完才能托運。</b></li>
   </ol>
-  <p class="note">現金退款櫃台 Cash Japan 也在 3 樓（7:00–20:00），只限有配合的店家。小孩能不能買、能不能跟大人合併計算，官方說明沒寫，到店問；保險的做法是由大人用自己的護照買。手續費也沒查到。</p>
 </section>
 
 <section id="ic">
   <h2>交通卡</h2>
   <ul class="plain">
-    <li><b>Suica、Kitaca（JR 北海道的交通卡）都能用：</b>札幌地下鐵、市電、JR 快速 Airport、札幌到小樽都可以。1/30 機場到千歲的 JR 可以刷卡；去定山溪的直達巴士是網路預約付款，不用卡。</li>
-    <li><b>11 歲的孩子買紙本兒童票最簡單。</b>售票機選「こども」，半價。手機上的卡能不能設定成兒童票沒查到。想用卡的話，到札幌站 JR 人工售票窗口（みどりの窓口）問兒童記名 Kitaca，但能不能用護照買也沒查到。</li>
-    <li><b>大人和 13 歲的孩子用一般卡：</b>JR 12 歲以上就算大人（12 歲還在讀小學的除外）。</li>    <li><b>iPhone：</b>打開錢包 App 加入 Suica。台灣信用卡官方沒寫一定能用，網友回報 Visa 常失敗、Mastercard 和 Amex 比較順，<b>出發前先試加一次</b>。Apple Pay 未滿 13 歲不能用。</li>
-    <li><b>Android：</b>要有日本的「おサイフケータイ」功能，台灣買的手機多半沒有，就買實體卡。</li>
-    <li><b>實體卡：</b>札幌站的售票機或みどりの窓口可買無記名 Kitaca（只有大人版），不能用信用卡儲值，要備現金。</li>
+    <li><b>Suica、Kitaca 都能用</b>在札幌地下鐵、市電和 JR。</li>
+    <li><b>11 歲買紙本兒童票</b>（售票機選「こども」，半價）；大人和 13 歲用一般卡。</li>    <li><b>iPhone：</b>錢包 App 加 Suica，台灣信用卡不一定能用，<b>出發前先試加</b>。</li>
+    <li><b>Android：</b>多半不能用，到札幌站買 Kitaca 實體卡，儲值要現金。</li>
   </ul>
 </section>
 
 <section id="money">
   <h2>交通方式、住宿與費用</h2>
-  <p class="note">兩家一起的日子是 8 人合計（5 大 3 小，13 歲算大人）；我家單獨的日子是 3 大 1 小。全程不買周遊券，買了不划算。</p>
+  <p class="note">1/31–2/4 是兩家 8 人合計（5 大 3 小），其他是我家 4 人（3 大 1 小，13 歲算大人）。</p>
   <div class="tbl"><table>
     <thead><tr><th>日期</th><th>怎麼走</th><th>費用約</th></tr></thead>
     <tbody>
-            <tr><td class="num">1/30</td><td>機場行李寄放 4 件 3,520 円＋JR 機場⇄千歲來回 2,020 円＋定山溪溫泉 Liner 12,250 円</td><td class="num">約 17,800 円</td></tr>
+            <tr><td class="num">1/30</td><td>寄放行李 3,520＋JR 來回 2,020＋定山溪溫泉 Liner 12,250</td><td class="num">約 17,800 円</td></tr>
       <tr><td class="num">1/31</td><td>走路到三笠滑雪場</td><td class="num">0</td></tr>
-      <tr><td class="num">2/1</td><td>雪見泛舟 5 大 3 小（已線上付清；空拍 10,000 円已加購，當天付現金；租靴、GoPro 另計）</td><td class="num">77,000 円</td></tr>
-      <tr><td class="num">2/2</td><td>かっぱリンク號 定山溪→小樽運河 5 大 3 小（已線上付清）；到飯店計程車另計</td><td class="num">16,900 円</td></tr>
-      <tr><td class="num">2/3</td><td>小樽水族館（大人 4 × 1,300＋小孩 4 × 500 = 7,200）＋纜車來回＋公車，另加去なかや和天狗山的計程車</td><td class="num">約 22,200 円＋計程車</td></tr>
-      <tr><td class="num">2/4</td><td>JR 小樽→札幌 8 人＋計程車到飯店</td><td class="num">5,200 円＋計程車</td></tr>
-      <tr><td class="num">2/5</td><td>地下鐵（可考慮一日券），選 TSUDOME 再加接駁車</td><td class="num">約 2,200–2,500 円</td></tr>
-      <tr><td class="num">2/6</td><td>4 人包車到新千歲，06:30 出發（備案機場巴士約 5,250 円）</td><td class="num">要重新報價</td></tr>
+      <tr><td class="num">2/1</td><td>雪見泛舟（已付）；空拍 10,000 円當天付現</td><td class="num">77,000 円</td></tr>
+      <tr><td class="num">2/2</td><td>かっぱリンク號（已付）</td><td class="num">16,900 円</td></tr>
+      <tr><td class="num">2/3</td><td>水族館 7,200＋纜車＋公車；計程車另計</td><td class="num">約 22,200 円起</td></tr>
+      <tr><td class="num">2/4</td><td>JR 小樽→札幌；計程車另計</td><td class="num">5,200 円起</td></tr>
+      <tr><td class="num">2/5</td><td>地下鐵</td><td class="num">約 2,200–2,500 円</td></tr>
+      <tr><td class="num">2/6</td><td>包車到新千歲，06:30（備案機場巴士約 5,250 円）</td><td class="num">要報價</td></tr>
       <tr class="grp"><td colspan="3">住宿（我家 4 人）</td></tr>
       <tr><td class="num">1/30–2/2</td><td>定山溪豪景酒店 3 晚</td><td class="num">147,777 円</td></tr>
       <tr><td class="num">2/2–2/4</td><td>Dormy Inn PREMIUM 小樽 2 晚</td><td class="num">87,300 円</td></tr>
       <tr><td class="num">2/4–2/6</td><td>ibis Styles 札幌 2 晚</td><td class="num">111,150 円</td></tr>
-      <tr class="sum"><td class="num">7 晚</td><td>住宿合計（以訂房紀錄為準）</td><td class="num">346,227 円</td></tr>    </tbody>
+      <tr class="sum"><td class="num">7 晚</td><td>住宿合計</td><td class="num">346,227 円</td></tr>    </tbody>
   </table></div>
 </section>
 
 <section id="todo">
   <h2>出發前待辦</h2>
-  <p class="note">勾選只會記在你自己的手機上，別人看不到。兩家一起的項目（定山溪、餐廳、玩雪場地）先講好誰打，避免重複訂。</p>
+  <p class="note">勾選只記在自己的手機上。兩家一起的項目先講好誰打。</p>
   <ul class="todo">
-    <li><label><input type="checkbox" id="t1"><span><b>打給定山溪豪景</b> <span class="mono">011-598-3339</span>（9:00–19:00，只收電話）：能不能準備不吃五辛的素食；官網寫不准帶外食，問能不能通融在房間吃自備的素食；館內商店賣什麼；1/30 札幌站 14:00 接駁車（姐姐家 4 人）12/12 已預約好，大箱可以上車；接駁車只收電話預約，不接受訂房備註，據說住宿 8 天前截止；改過訂房要重打一次。日文開場可以照念：「1月30日から3泊予約している〇〇です。1月30日、札幌駅北口発の送迎バスを4名でお願いします。大きいスーツケースが〇個あります。」；問飯店有沒有玩雪區。</span></label></li>
-        <li><label><input type="checkbox" id="t8"><span><b>訂機上素食</b>：去回程都訂東方素食 (VOML)，出發前 24～48 小時內截止。</span></label></li>
-    <li><label><input type="checkbox" id="t12"><span><b>訂 1/30 機場巴士</b>：<a href="https://jozankei-liner.jp/" target="_blank" rel="noopener">定山溪溫泉 Liner</a> 15:15 新千歲國際線發，3 大 1 小，下車站選「定山渓温泉東2丁目」。全車預約制、一天一班，已開放預約，早點訂。訂好後把確認信裡的當日電話存進手機，週六客服不接電話。</span></label></li>    <li><label><input type="checkbox" id="t2"><span><b>包車預約</b>：2/6 札幌→新千歲 06:30，只有我家 4 人＋行李，問小一點的車型，問含不含高速公路費。（2/2 定山溪→小樽已改搭巴士，12/18 訂好。）</span></label></li>    <li><label><input type="checkbox" id="t3"><span><b>餐廳訂位</b>：Veggy Way（2/5 午）、福の樹（2/4 晚，2/5 晚備選）、なかや（2/3 午）、壁の穴（2/4 午，2/5 看選擇）、meer lounge（1/30 午，問能不能不放蒜和洋蔥）、藪半（2/2 午、晚，2/3 晚，確認週三有沒有開）。每家都問能不能做五葷抜き、有沒有座位：2/5 是我家 4 人，其他是兩家 8 人。</span></label></li>
-    <li><label><input type="checkbox" id="t13"><span><b>2/1 雪見泛舟：已訂好</b>（12/15 收到確認信）。11:30 集合，大人 5、兒童 3，77,000 円已付清；空拍已加購，<b>當天帶現金 10,000 円</b>，要租雪靴每雙再加 500 円。要取消或改期，寄信 info@friluftsliv-hokkaido.com：1/25 以前免費（可能扣手續費），1/26～1/29 收一半，1/30 起全額；河川狀況不好、主辦取消會全額退費。今年上游停止放水、河面結冰比往年多，當天可能改成「雪見之旅」（價錢一樣）或「雪見之旅2」（12/26 來信新增）。要參加不用回信，取消規定還是照上面。行程說明看 <a href="https://friluftsliv-hokkaido.com/zh-tw/snow-rafting" target="_blank" rel="noopener">FRILUFTSLIV 官網</a>。</span></label></li>
+    <li><label><input type="checkbox" id="t1"><span><b>打給定山溪豪景</b> <span class="mono">011-598-3339</span>（9:00–19:00）：能不能在房間吃自備的素食、館內午餐和商店有什麼能吃、有沒有玩雪區。改過訂房的話，接駁車要重新預約。</span></label></li>
+        <li><label><input type="checkbox" id="t9"><span><b>打給 Dormy Inn 小樽</b> <span class="mono">0134-21-5489</span>：2/2 約 11:30 能不能先寄放行李、能不能在房間吃外帶。</span></label></li>
+    <li><label><input type="checkbox" id="t8"><span><b>訂機上素食</b>：去回程東方素食 (VOML)，最晚出發前 48 小時訂好。</span></label></li>
+    <li><label><input type="checkbox" id="t12"><span><b>訂 1/30 機場巴士</b>：<a href="https://jozankei-liner.jp/" target="_blank" rel="noopener">定山溪溫泉 Liner</a> 15:15 國際線發，3 大 1 小，在「定山渓温泉東2丁目」下車。前一天 18:00 截止，越早越好。確認信裡的當日電話存進手機。</span></label></li>    <li><label><input type="checkbox" id="t2"><span><b>包車預約</b>：2/6 06:30 ibis Styles → 新千歲，4 人＋行李。問含不含高速公路費、大箱放不放得下、大雪或班機取消怎麼退。</span></label></li>
+    <li><label><input type="checkbox" id="t3"><span><b>餐廳訂位</b>，都要問能不能做五葷抜き：<br>meer lounge：1/30 午（4 人）<br>藪半：2/2 午晚、2/3 晚（8 人，問週三有沒有開）<br>なかや：2/3 午（8 人）<br>壁の穴：2/4 午（8 人）、2/5 備選（4 人）<br>福の樹：2/4 晚（8 人）、2/5 晚備選（4 人）<br>Veggy Way：2/5 午（4 人）</span></label></li>
+    <li><label><input type="checkbox" id="t13"><span><b>2/1 雪見泛舟：已訂好、已付款</b>。當天帶現金 10,000 円付空拍，租雪靴每雙 500 円。取消寄信 info@friluftsliv-hokkaido.com：1/25 前免費，1/26～1/29 收一半，1/30 起全額；主辦取消全額退費。</span></label></li>
     <li><label><input type="checkbox" id="t4"><span><b>確認玩雪場地</b>：三笠滑雪場 <span class="mono">011-598-2173</span> 營業時間；天狗山 <span class="mono">0134-33-7381</span> Snow Park 在山頂或山腳。</span></label></li>
-    <li><label><input type="checkbox" id="t5"><span><b>證件與保險</b>：小孩護照效期；<a href="#entry">Visit Japan Web</a> 每人一個 QR Code，一週前先填，出門前一天（1/29）核對後截圖；旅平險與不便險，海外急難電話存進手機。</span></label></li>
-    <li><label><input type="checkbox" id="t6"><span><b>錢與網路</b>：日幣現金（なかや只收現金、Kitaca 儲值要現金）；iPhone 先試加 <a href="#ic">Suica</a>；上網用 eSIM，每家至少一支手機開語音漫遊。</span></label></li>
-    <li><label><input type="checkbox" id="t7"><span><b>禦寒裝備</b>：雪衣、雪靴在台灣先租好或買好（1/31 一早就玩雪，當地不一定租得到）；鞋底冰爪、防水手套（每人多一雙）、脖圍、毛帽、暖暖包。</span></label></li>
-    <li><label><input type="checkbox" id="t10"><span><b>泡湯提醒</b>：日本溫泉約 7 歲以上就不能進異性浴池，男孩跟爸爸進男湯。</span></label></li>
+    <li><label><input type="checkbox" id="t5"><span><b>證件與保險</b>：小孩護照效期、<a href="#entry">Visit Japan Web</a>、旅平險與不便險，海外急難電話存進手機。</span></label></li>
+    <li><label><input type="checkbox" id="t6"><span><b>錢與網路</b>：日幣現金、試加 <a href="#ic">Suica</a>、eSIM，每家至少一支手機開語音漫遊。</span></label></li>
+    <li><label><input type="checkbox" id="t7"><span><b>禦寒裝備</b>：雪衣、雪靴在台灣先租好或買好。</span></label></li>
+    <li><label><input type="checkbox" id="t10"><span><b>泡湯提醒</b>：約 7 歲以上不能進異性浴池，男孩跟爸爸進男湯。</span></label></li>
   </ul>
 </section>
 
 <section id="pack">
   <h2>要帶的東西</h2>
-  <p class="note">一樣是勾選只記在你自己的手機上。</p>
   <h3 class="sub">證件與錢</h3>
   <ul class="todo pack">
     <li><label><input type="checkbox" id="p1"><span>每個人的護照</span></label></li>
@@ -598,55 +577,32 @@ html{scroll-behavior:smooth}
     <li><label><input type="checkbox" id="p14"><span>常備藥、小孩的退燒藥</span></label></li>
     <li><label><input type="checkbox" id="p15"><span>充電器、行動電源（放隨身行李，不要托運）</span></label></li>
     <li><label><input type="checkbox" id="p16"><span><a href="#card">日文素食卡</a>截圖存手機，沒網路也能拿給店員看</span></label></li>
-    <li><label><input type="checkbox" id="p19"><span>不含五辛的乾糧，應付 1/31、2/1 午餐（定山溪飯店不准帶外食，能不能在館內吃先問飯店；入境時照實申報）</span></label></li>
+    <li><label><input type="checkbox" id="p19"><span>不含五辛的乾糧，應付 1/31、2/1 午餐（先問飯店能不能在館內吃；入境照實申報）</span></label></li>
   </ul>
 </section>
 
 <section>
   <h2>天氣與穿著</h2>
-  <p>札幌 2 月平均約 -2.7℃，最低約 -6.2℃，定山溪山區更冷。室內暖氣很強，穿洋蔥式，外層要防水。路面結冰，鞋底一定要止滑。</p>
-</section>
-
-<section>
-  <h2>還沒確定的事</h2>
-  <ul class="plain">
-    <li>小樽雪燈之路 2027 年 2/6 才開始，住小樽時看不到。</li>
-    <li>大通 1 丁目雪滑梯的開放時間、年齡和身高限制，雪祭官網的會場頁沒寫，出發前再查。</li>
-    <li>2027 台灣春節連假日期，以人事行政總處公告為準。</li>    <li>各店營業時間多來自旅遊網站，出發前一兩週再確認一次。</li>
-  </ul>
+  <p>札幌 2 月平均約 -2.7℃，最低約 -6.2℃，山區更冷。室內很熱，穿洋蔥式；外層防水，鞋底止滑。</p>
 </section>
 
 <section id="sos">
   <h2>緊急電話</h2>
-  <div class="cards">
-    <div class="rest">
-      <h3>有危險，直接打</h3>
-      <dl>
-        <dt><a class="mono" href="tel:110">110</a></dt><dd>警察</dd>
-        <dt><a class="mono" href="tel:119">119</a></dt><dd>救護車、火災</dd>
-      </dl>
-    </div>
-    <div class="rest">
-      <h3>不知道要不要叫救護車、該看哪家醫院</h3>
-      <dl>
-        <dt><a class="mono" href="tel:0112727119">011-272-7119</a></dt><dd>札幌市救急安心中心（也可撥 #7119），24 小時，有中文和英文。札幌市內（含定山溪）可用；官方區域沒有小樽，住小樽時打旅客熱線或 119。</dd>
-        <dt><a class="mono" href="tel:0112321599">011-232-1599</a></dt><dd>北海道兒童夜間諮詢（也可撥 #8000），19:00–8:00。沒寫有外語服務，打之前先有心理準備要講日文。</dd>
-        <dt><a class="mono" href="tel:05038162787">050-3816-2787</a></dt><dd>日本觀光局旅客熱線，24 小時，有中文和英文。可以問生病、受傷、遺失怎麼辦，但原則上不幫忙翻譯或代訂。</dd>
-      </dl>
-    </div>
-    <div class="rest">
-      <h3>護照遺失、重大意外</h3><div class="jp">台北駐日經濟文化代表處札幌分處</div>
-      <dl>
-        <dt>電話</dt><dd><a class="mono" href="tel:0112222930">011-222-2930</a></dd>
-        <dt>急難</dt><dd><a class="mono" href="tel:08014602568">080-1460-2568</a>（非急難重大事件請勿撥打）</dd>
-        <dt>地址</dt><dd>札幌市中央區北 4 條西 4 丁目 1 番地 伊藤大樓 5 樓 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%974%E6%9D%A1%E8%A5%BF4%E4%B8%81%E7%9B%AE1%20%E4%BC%8A%E8%97%A4%E3%83%93%E3%83%AB" target="_blank" rel="noopener">地圖</a></dd>
-      </dl>
-    </div>
+  <div class="rest">
+    <dl>
+      <dt><a class="mono" href="tel:110">110</a></dt><dd>警察</dd>
+      <dt><a class="mono" href="tel:119">119</a></dt><dd>救護車、火災</dd>
+      <dt><a class="mono" href="tel:0112727119">011-272-7119</a></dt><dd>該不該叫救護車、看哪家醫院。札幌市內（含定山溪），24 小時，有中文</dd>
+      <dt><a class="mono" href="tel:05038162787">050-3816-2787</a></dt><dd>旅客熱線，24 小時，有中文。<b>住小樽時打這支</b></dd>
+      <dt><a class="mono" href="tel:0112321599">011-232-1599</a></dt><dd>兒童夜間諮詢，19:00–8:00，可能只有日文</dd>
+      <dt><a class="mono" href="tel:0112222930">011-222-2930</a></dt><dd>台北駐日經濟文化代表處札幌分處（護照遺失） <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%974%E6%9D%A1%E8%A5%BF4%E4%B8%81%E7%9B%AE1%20%E4%BC%8A%E8%97%A4%E3%83%93%E3%83%AB" target="_blank" rel="noopener">地圖</a></dd>
+      <dt><a class="mono" href="tel:08014602568">080-1460-2568</a></dt><dd>代表處急難專線，重大急難才打</dd>
+    </dl>
   </div>
-  <p class="note" style="margin-top:10px">飯店電話在最上面的住宿卡。旅平險的海外急難電話，請自己存進手機。上網用的 eSIM 通常不能打一般電話，每家至少留一支手機開語音漫遊；上面的 # 短碼打不通時，撥完整號碼。</p>
+  <p class="note" style="margin-top:10px">eSIM 通常不能打一般電話，每家至少一支手機開語音漫遊。</p>
 </section>
 
-<footer>旅行小隊整理 · 最後更新 2026-12-28 · 票價與營業時間以現場為準</footer>
+<footer>旅行小隊整理 · 最後更新 2026-12-29 · 票價與營業時間以現場為準</footer>
 </div>
 
 <script>
